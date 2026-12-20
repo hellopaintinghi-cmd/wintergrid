@@ -21,7 +21,7 @@
 - [x] Deployed and verified on AWS: https://main.d2sm4vl9um2xtu.amplifyapp.com
 - [ ] Check the pages after sign-in on the live site
 - [ ] Choose a licence for the code
-- [ ] Create the Git repository and publish it
+- [x] [Git repository](https://github.com/hellopaintinghi-cmd/wintergrid) published
 - [x] [Demo video](wintergrid_demo.mp4) with captions, no sound, 2 min 21 s; check the length and format rules
 - [ ] Make the slides from the outline
 - [ ] Submit

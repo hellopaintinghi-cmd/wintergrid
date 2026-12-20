@@ -19,7 +19,7 @@
 | Submission files | **Completed** | Official rules still have to be compared |
 | Video | **Completed** | [2 min 21 s, captions, no sound](wintergrid_demo.mp4). Recorded on a local copy; the end shows the live site |
 | Slides | **Partly completed** | Outline ready |
-| Git repository | **Partly completed** | Content checked; not created or published. Licence open |
+| Git repository | **Completed** | https://github.com/hellopaintinghi-cmd/wintergrid, public. Licence open |
 
 ## Found and fixed in this part
 - The function that publishes events failed on empty fields as DynamoDB Local sends them. It is unknown whether AWS does the same; it now handles both.
@@ -44,4 +44,4 @@ No fixed hourly prices. One large plan costs at most about $0.035 by list price;
 2. Sign in to the live site once with each demonstration account.
 3. Send judges their access privately, and lock the accounts afterwards.
 4. Compare the [submission checklist](submission_checklist.md) with the official rules.
-5. Choose a licence, publish the repository, make the slides and submit.
+5. Choose a licence, make the slides and submit.
