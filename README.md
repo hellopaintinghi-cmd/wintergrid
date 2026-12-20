@@ -121,3 +121,6 @@ Work with a relief organisation to replace synthetic data with real, consented d
 
 ## Data and attribution
 Weather: [Open-Meteo](https://open-meteo.com) (CC BY 4.0), ERA5 by Copernicus/ECMWF. Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL). Optional street map: OpenFreeMap. A licence for this code has not been chosen yet.
+
+## Licence
+The code is under the [MIT licence](LICENSE). Map and weather data keep the licences of their sources, listed above.
