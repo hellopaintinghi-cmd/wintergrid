@@ -1,0 +1,303 @@
+{
+  "status": "optimal",
+  "placements": [
+    {
+      "zone_id": "Z01",
+      "shelter_id": "SH05",
+      "people": 2,
+      "road_km": 9.25
+    },
+    {
+      "zone_id": "Z01",
+      "shelter_id": "SH16",
+      "people": 6,
+      "road_km": 7.83
+    },
+    {
+      "zone_id": "Z02",
+      "shelter_id": "SH05",
+      "people": 10,
+      "road_km": 8.03
+    },
+    {
+      "zone_id": "Z03",
+      "shelter_id": "SH14",
+      "people": 30,
+      "road_km": 6.82
+    },
+    {
+      "zone_id": "Z04",
+      "shelter_id": "SH08",
+      "people": 15,
+      "road_km": 9.0
+    },
+    {
+      "zone_id": "Z04",
+      "shelter_id": "SH14",
+      "people": 26,
+      "road_km": 6.83
+    },
+    {
+      "zone_id": "Z05",
+      "shelter_id": "SH20",
+      "people": 5,
+      "road_km": 2.8
+    },
+    {
+      "zone_id": "Z06",
+      "shelter_id": "SH20",
+      "people": 28,
+      "road_km": 1.44
+    },
+    {
+      "zone_id": "Z07",
+      "shelter_id": "SH05",
+      "people": 58,
+      "road_km": 8.12
+    },
+    {
+      "zone_id": "Z08",
+      "shelter_id": "SH05",
+      "people": 20,
+      "road_km": 5.12
+    },
+    {
+      "zone_id": "Z08",
+      "shelter_id": "SH16",
+      "people": 78,
+      "road_km": 3.7
+    },
+    {
+      "zone_id": "Z09",
+      "shelter_id": "SH04",
+      "people": 68,
+      "road_km": 9.92
+    },
+    {
+      "zone_id": "Z09",
+      "shelter_id": "SH14",
+      "people": 28,
+      "road_km": 4.64
+    },
+    {
+      "zone_id": "Z10",
+      "shelter_id": "SH08",
+      "people": 95,
+      "road_km": 4.29
+    },
+    {
+      "zone_id": "Z11",
+      "shelter_id": "SH11",
+      "people": 11,
+      "road_km": 4.39
+    },
+    {
+      "zone_id": "Z12",
+      "shelter_id": "SH20",
+      "people": 11,
+      "road_km": 4.29
+    },
+    {
+      "zone_id": "Z13",
+      "shelter_id": "SH01",
+      "people": 79,
+      "road_km": 8.04
+    },
+    {
+      "zone_id": "Z13",
+      "shelter_id": "SH02",
+      "people": 44,
+      "road_km": 8.05
+    },
+    {
+      "zone_id": "Z13",
+      "shelter_id": "SH14",
+      "people": 6,
+      "road_km": 8.97
+    },
+    {
+      "zone_id": "Z13",
+      "shelter_id": "SH16",
+      "people": 9,
+      "road_km": 6.11
+    },
+    {
+      "zone_id": "Z14",
+      "shelter_id": "SH01",
+      "people": 1,
+      "road_km": 5.26
+    },
+    {
+      "zone_id": "Z14",
+      "shelter_id": "SH02",
+      "people": 6,
+      "road_km": 5.27
+    },
+    {
+      "zone_id": "Z14",
+      "shelter_id": "SH03",
+      "people": 40,
+      "road_km": 9.74
+    },
+    {
+      "zone_id": "Z14",
+      "shelter_id": "SH09",
+      "people": 47,
+      "road_km": 1.48
+    },
+    {
+      "zone_id": "Z14",
+      "shelter_id": "SH15",
+      "people": 27,
+      "road_km": 9.69
+    },
+    {
+      "zone_id": "Z15",
+      "shelter_id": "SH04",
+      "people": 72,
+      "road_km": 8.39
+    },
+    {
+      "zone_id": "Z15",
+      "shelter_id": "SH06",
+      "people": 9,
+      "road_km": 8.9
+    },
+    {
+      "zone_id": "Z15",
+      "shelter_id": "SH12",
+      "people": 39,
+      "road_km": 9.0
+    },
+    {
+      "zone_id": "Z16",
+      "shelter_id": "SH06",
+      "people": 84,
+      "road_km": 5.55
+    },
+    {
+      "zone_id": "Z17",
+      "shelter_id": "SH06",
+      "people": 4,
+      "road_km": 3.32
+    },
+    {
+      "zone_id": "Z17",
+      "shelter_id": "SH11",
+      "people": 46,
+      "road_km": 2.64
+    },
+    {
+      "zone_id": "Z18",
+      "shelter_id": "SH11",
+      "people": 53,
+      "road_km": 0.92
+    },
+    {
+      "zone_id": "Z19",
+      "shelter_id": "SH16",
+      "people": 17,
+      "road_km": 7.63
+    },
+    {
+      "zone_id": "Z19",
+      "shelter_id": "SH19",
+      "people": 30,
+      "road_km": 1.25
+    },
+    {
+      "zone_id": "Z20",
+      "shelter_id": "SH09",
+      "people": 34,
+      "road_km": 2.44
+    },
+    {
+      "zone_id": "Z20",
+      "shelter_id": "SH13",
+      "people": 50,
+      "road_km": 8.83
+    },
+    {
+      "zone_id": "Z21",
+      "shelter_id": "SH10",
+      "people": 90,
+      "road_km": 2.16
+    },
+    {
+      "zone_id": "Z22",
+      "shelter_id": "SH03",
+      "people": 59,
+      "road_km": 1.17
+    },
+    {
+      "zone_id": "Z23",
+      "shelter_id": "SH06",
+      "people": 43,
+      "road_km": 0.57
+    },
+    {
+      "zone_id": "Z24",
+      "shelter_id": "SH07",
+      "people": 63,
+      "road_km": 1.46
+    },
+    {
+      "zone_id": "Z24",
+      "shelter_id": "SH12",
+      "people": 1,
+      "road_km": 0.79
+    },
+    {
+      "zone_id": "Z24",
+      "shelter_id": "SH17",
+      "people": 80,
+      "road_km": 0.86
+    },
+    {
+      "zone_id": "Z25",
+      "shelter_id": "SH09",
+      "people": 9,
+      "road_km": 8.39
+    },
+    {
+      "zone_id": "Z26",
+      "shelter_id": "SH18",
+      "people": 34,
+      "road_km": 1.43
+    },
+    {
+      "zone_id": "Z27",
+      "shelter_id": "SH15",
+      "people": 25,
+      "road_km": 4.24
+    },
+    {
+      "zone_id": "Z27",
+      "shelter_id": "SH18",
+      "people": 56,
+      "road_km": 3.86
+    },
+    {
+      "zone_id": "Z28",
+      "shelter_id": "SH15",
+      "people": 88,
+      "road_km": 0.71
+    },
+    {
+      "zone_id": "Z29",
+      "shelter_id": "SH03",
+      "people": 21,
+      "road_km": 3.94
+    },
+    {
+      "zone_id": "Z30",
+      "shelter_id": "SH07",
+      "people": 26,
+      "road_km": 4.38
+    }
+  ],
+  "needed": 1783,
+  "placed": 1783,
+  "unplaced": 0,
+  "note": "Suggested placement for the PEAK night (occupancy, not a sum over nights). Total need includes current residents."
+}

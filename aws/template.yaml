@@ -1,0 +1,447 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: WinterGrid backend - HTTP API, Cognito, DynamoDB, S3, EventBridge, SQS, SNS and container Lambdas.
+
+Parameters:
+  Stage:
+    Type: String
+    Default: dev
+    AllowedPattern: "^[a-z][a-z0-9]{1,9}$"
+    Description: Suffix of every resource name
+  FrontendOrigin:
+    Type: String
+    Default: http://localhost:5173
+    AllowedPattern: "^https?://[^*\\s]+$"
+    Description: The one browser origin allowed by CORS
+  AlertEmail:
+    Type: String
+    Default: ""
+    Description: Optional address for alarms and operational e-mail (must be confirmed by its owner)
+  AiProvider:
+    Type: String
+    Default: none
+    AllowedValues: [none, bedrock]
+    Description: "Language model for the copilot. none = rule-based answers without cost. bedrock = paid per token"
+  AiModel:
+    Type: String
+    Default: global.amazon.nova-2-lite-v1:0
+    AllowedPattern: "^[a-z]+\\.amazon\\.nova-[a-z0-9.:-]+$"
+    Description: Bedrock inference profile of an Amazon Nova model; used only with bedrock
+  LogRetentionDays:
+    Type: Number
+    Default: 14
+    AllowedValues: [1, 3, 7, 14, 30, 90]
+  ReservationTtlMinutes:
+    Type: Number
+    Default: 30
+    MinValue: 1
+    MaxValue: 1440
+  RetainData:
+    Type: String
+    Default: "false"
+    AllowedValues: ["true", "false"]
+    Description: "true turns on deletion protection and point-in-time recovery (recommended for real operations)"
+
+  MonthlyBudgetUsd:
+    Type: Number
+    Default: 10
+    MinValue: 1
+    Description: An e-mail warning for the whole account at 50, 80 and 100 percent of this amount. It needs AlertEmail and does not stop any spending
+
+Conditions:
+  HasEmail: !Not [!Equals [!Ref AlertEmail, ""]]
+  HasAi: !Equals [!Ref AiProvider, bedrock]
+  Keep: !Equals [!Ref RetainData, "true"]
+
+Globals:
+  Function:
+    Architectures: [arm64]                              # every package has an arm64 wheel; lower price and no emulation on Apple silicon
+    Environment:
+      Variables:
+        WINTERGRID_ENV: production
+        WINTERGRID_AUTH_MODE: cognito
+        WINTERGRID_TABLE: !Ref Table
+        WINTERGRID_BUCKET: !Ref Documents
+        WINTERGRID_EVENT_BUS: !Ref Bus
+        WINTERGRID_SNS_TOPIC: !Ref Alerts
+        WINTERGRID_CORS_ORIGINS: !Ref FrontendOrigin
+        WINTERGRID_RESERVATION_TTL_MIN: !Ref ReservationTtlMinutes
+        WINTERGRID_JOB_LEASE_S: "920"
+        WINTERGRID_RATE_PER_MINUTE: "0"
+        COGNITO_ISSUER: !Sub "https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}"
+        COGNITO_CLIENT_ID: !Ref WebClient
+
+Resources:
+  # ------------------------------------------------------------------ data
+  Table:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Sub "wintergrid-${Stage}"
+      BillingMode: PAY_PER_REQUEST
+      DeletionProtectionEnabled: !If [Keep, true, false]
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: !If [Keep, true, false] }
+      SSESpecification: { SSEEnabled: false }          # encrypted at rest with the free AWS owned key; true would use a paid KMS key
+      TimeToLiveSpecification: { AttributeName: ttl, Enabled: true }
+      StreamSpecification: { StreamViewType: NEW_IMAGE }
+      AttributeDefinitions:
+        - { AttributeName: pk, AttributeType: S }
+        - { AttributeName: sk, AttributeType: S }
+        - { AttributeName: g1pk, AttributeType: S }
+        - { AttributeName: g1sk, AttributeType: S }
+        - { AttributeName: g2pk, AttributeType: S }
+        - { AttributeName: g2sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: pk, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+      GlobalSecondaryIndexes:
+        - IndexName: gsi1
+          KeySchema: [{ AttributeName: g1pk, KeyType: HASH }, { AttributeName: g1sk, KeyType: RANGE }]
+          Projection: { ProjectionType: ALL }
+        - IndexName: gsi2
+          KeySchema: [{ AttributeName: g2pk, KeyType: HASH }, { AttributeName: g2sk, KeyType: RANGE }]
+          Projection: { ProjectionType: ALL }
+
+  Documents:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration: { BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true }
+      OwnershipControls: { Rules: [{ ObjectOwnership: BucketOwnerEnforced }] }
+      BucketEncryption: { ServerSideEncryptionConfiguration: [{ ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 } }] }
+      LifecycleConfiguration:
+        Rules:
+          - { Id: expire-plans, Status: Enabled, Prefix: plans/, ExpirationInDays: 365 }
+          - { Id: abort-uploads, Status: Enabled, AbortIncompleteMultipartUpload: { DaysAfterInitiation: 1 } }
+      CorsConfiguration:
+        CorsRules: [{ AllowedMethods: [GET], AllowedOrigins: [!Ref FrontendOrigin], AllowedHeaders: ["*"], MaxAge: 600 }]
+
+  DocumentsPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Documents
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: TlsOnly
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource: [!GetAtt Documents.Arn, !Sub "${Documents.Arn}/*"]
+            Condition: { Bool: { "aws:SecureTransport": "false" } }
+
+  # ------------------------------------------------------------------ identity
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Retain
+    Properties:
+      UserPoolName: !Sub "wintergrid-${Stage}"
+      DeletionProtection: !If [Keep, ACTIVE, INACTIVE]
+      AdminCreateUserConfig: { AllowAdminCreateUserOnly: true }     # the NGO invites people; nobody can pick a role by signing up
+      UsernameAttributes: [email]
+      AutoVerifiedAttributes: [email]
+      Policies: { PasswordPolicy: { MinimumLength: 12, RequireLowercase: true, RequireUppercase: true, RequireNumbers: true, RequireSymbols: false, TemporaryPasswordValidityDays: 3 } }
+      AccountRecoverySetting: { RecoveryMechanisms: [{ Name: verified_email, Priority: 1 }] }
+      MfaConfiguration: OPTIONAL
+      EnabledMfas: [SOFTWARE_TOKEN_MFA]
+  WebClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref UserPool
+      ClientName: wintergrid-web
+      GenerateSecret: false                             # browser app: public client with SRP
+      ExplicitAuthFlows: [ALLOW_USER_SRP_AUTH, ALLOW_REFRESH_TOKEN_AUTH]
+      PreventUserExistenceErrors: ENABLED
+      EnableTokenRevocation: true
+      AccessTokenValidity: 60
+      IdTokenValidity: 60
+      RefreshTokenValidity: 7
+      TokenValidityUnits: { AccessToken: minutes, IdToken: minutes, RefreshToken: days }
+  CoordinatorGroup: { Type: AWS::Cognito::UserPoolGroup, Properties: { GroupName: coordinator, UserPoolId: !Ref UserPool } }
+  OperatorGroup: { Type: AWS::Cognito::UserPoolGroup, Properties: { GroupName: centre_operator, UserPoolId: !Ref UserPool } }
+  ShelterGroup: { Type: AWS::Cognito::UserPoolGroup, Properties: { GroupName: shelter_manager, UserPoolId: !Ref UserPool } }
+  VolunteerGroup: { Type: AWS::Cognito::UserPoolGroup, Properties: { GroupName: volunteer, UserPoolId: !Ref UserPool } }
+
+  # ------------------------------------------------------------------ least-privilege policies shared by the functions
+  TableAccess:                                          # no Scan, no DeleteItem, no table administration
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action: [dynamodb:GetItem, dynamodb:BatchGetItem, dynamodb:Query, dynamodb:PutItem, dynamodb:UpdateItem, dynamodb:ConditionCheckItem, dynamodb:DescribeTable]
+            Resource: [!GetAtt Table.Arn, !Sub "${Table.Arn}/index/*"]
+  DocumentsRead:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      PolicyDocument: { Version: "2012-10-17", Statement: [{ Effect: Allow, Action: [s3:GetObject], Resource: !Sub "${Documents.Arn}/plans/*" }] }
+  EventPublish:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      PolicyDocument: { Version: "2012-10-17", Statement: [{ Effect: Allow, Action: [events:PutEvents], Resource: !GetAtt Bus.Arn }] }
+  AlertPublish:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      PolicyDocument: { Version: "2012-10-17", Statement: [{ Effect: Allow, Action: [sns:Publish], Resource: !Ref Alerts }] }
+  ModelInvoke:                                            # only exists if the copilot uses Bedrock
+    Type: AWS::IAM::ManagedPolicy
+    Condition: HasAi
+    Properties:
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action: [bedrock:InvokeModel]
+            Resource:
+              - !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${AiModel}"
+              - !Sub "arn:${AWS::Partition}:bedrock:*::foundation-model/amazon.nova-*"      # the profile chooses the region
+
+  # ------------------------------------------------------------------ API
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: $default
+      Auth:
+        DefaultAuthorizer: Cognito
+        Authorizers:
+          Cognito:
+            IdentitySource: $request.header.Authorization
+            JwtConfiguration:
+              issuer: !Sub "https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}"
+              audience: [!Ref WebClient]
+      CorsConfiguration:
+        AllowOrigins: [!Ref FrontendOrigin]
+        AllowMethods: [GET, POST, PATCH]
+        AllowHeaders: [authorization, content-type, idempotency-key, x-correlation-id]
+        MaxAge: 600
+      DefaultRouteSettings: { ThrottlingBurstLimit: 50, ThrottlingRateLimit: 25 }
+      RouteSettings:
+        "POST /api/v1/optimization/jobs": { ThrottlingBurstLimit: 5, ThrottlingRateLimit: 1 }
+        "POST /api/v1/reservations": { ThrottlingBurstLimit: 30, ThrottlingRateLimit: 15 }
+      AccessLogSettings:
+        DestinationArn: !GetAtt ApiAccessLogs.Arn
+        Format: '{"requestId":"$context.requestId","ip":"$context.identity.sourceIp","route":"$context.routeKey","status":"$context.status","latency":"$context.responseLatency","error":"$context.authorizer.error"}'
+  ApiAccessLogs: { Type: AWS::Logs::LogGroup, DeletionPolicy: Delete, UpdateReplacePolicy: Delete, Properties: { RetentionInDays: !Ref LogRetentionDays } }
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      DockerContext: ..
+      Dockerfile: aws/Dockerfile
+      DockerTag: backend
+    Properties:
+      PackageType: Image
+      ImageConfig: { Command: [backend.app.main.handler] }
+      MemorySize: 2048
+      Timeout: 29                                       # HTTP API gives up after 30 s
+      LoggingConfig: { LogGroup: !Ref ApiLogs }
+      Policies:
+        - !Ref TableAccess
+        - !Ref DocumentsRead
+        - !If [HasAi, !Ref ModelInvoke, !Ref "AWS::NoValue"]
+      Environment:
+        Variables:
+          WINTERGRID_AI_PROVIDER: !If [HasAi, bedrock, ""]
+          WINTERGRID_AI_MODEL: !If [HasAi, !Ref AiModel, ""]
+      Events:
+        Health: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: GET, Path: /api/v1/health, Auth: { Authorizer: NONE } } }
+        Ready: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: GET, Path: /api/v1/ready, Auth: { Authorizer: NONE } } }
+        Submit: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: POST, Path: /api/v1/optimization/jobs } }
+        Reserve: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: POST, Path: /api/v1/reservations } }
+        Get: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: GET, Path: "/api/v1/{proxy+}" } }
+        Post: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: POST, Path: "/api/v1/{proxy+}" } }
+        Patch: { Type: HttpApi, Properties: { ApiId: !Ref HttpApi, Method: PATCH, Path: "/api/v1/{proxy+}" } }
+  # Keeps four Lambdas with loaded models: a new one needs 5 to 30 s before it can answer forecasts
+  KeepWarm:
+    Type: AWS::Events::Rule
+    Properties:
+      ScheduleExpression: rate(5 minutes)
+      Targets:
+        - { Id: warm1, Arn: !GetAtt ApiFunction.Arn, Input: '{"wintergrid": "warm"}', RetryPolicy: { MaximumRetryAttempts: 0 } }
+        - { Id: warm2, Arn: !GetAtt ApiFunction.Arn, Input: '{"wintergrid": "warm"}', RetryPolicy: { MaximumRetryAttempts: 0 } }
+        - { Id: warm3, Arn: !GetAtt ApiFunction.Arn, Input: '{"wintergrid": "warm"}', RetryPolicy: { MaximumRetryAttempts: 0 } }
+        - { Id: warm4, Arn: !GetAtt ApiFunction.Arn, Input: '{"wintergrid": "warm"}', RetryPolicy: { MaximumRetryAttempts: 0 } }
+  KeepWarmPermission: { Type: AWS::Lambda::Permission, Properties: { Action: lambda:InvokeFunction, FunctionName: !Ref ApiFunction, Principal: events.amazonaws.com, SourceArn: !GetAtt KeepWarm.Arn } }
+  ApiLogs: { Type: AWS::Logs::LogGroup, DeletionPolicy: Delete, UpdateReplacePolicy: Delete, Properties: { RetentionInDays: !Ref LogRetentionDays } }
+
+  # ------------------------------------------------------------------ events: outbox → EventBridge → SQS → Lambda
+  Bus: { Type: AWS::Events::EventBus, Properties: { Name: !Sub "wintergrid-${Stage}" } }
+
+  PublisherFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      DockerContext: ..
+      Dockerfile: aws/Dockerfile
+      DockerTag: backend
+    Properties:
+      PackageType: Image
+      ImageConfig: { Command: [backend.app.workers.aws.publisher] }
+      MemorySize: 512
+      Timeout: 30
+      LoggingConfig: { LogGroup: !Ref WorkerLogs }
+      Policies:
+        - !Ref TableAccess
+        - !Ref EventPublish
+      Events:
+        Outbox:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt Table.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 25
+            MaximumRetryAttempts: 3
+            BisectBatchOnFunctionError: true
+            FilterCriteria: { Filters: [{ Pattern: '{"eventName":["INSERT"],"dynamodb":{"Keys":{"pk":{"S":[{"prefix":"OUTBOX#"}]}}}}' }] }
+
+  EventRule:
+    Type: AWS::Events::Rule
+    Properties:
+      EventBusName: !Ref Bus
+      EventPattern: { source: [wintergrid], detail-type: [{ anything-but: [OptimizationRequested] }] }
+      Targets: [{ Id: events, Arn: !GetAtt EventQueue.Arn, DeadLetterConfig: { Arn: !GetAtt DeadLetters.Arn } }]
+  JobRule:
+    Type: AWS::Events::Rule
+    Properties:
+      EventBusName: !Ref Bus
+      EventPattern: { source: [wintergrid], detail-type: [OptimizationRequested] }
+      Targets: [{ Id: jobs, Arn: !GetAtt JobQueue.Arn, DeadLetterConfig: { Arn: !GetAtt DeadLetters.Arn } }]
+
+  EventQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      SqsManagedSseEnabled: true
+      VisibilityTimeout: 360                            # 6 x function timeout
+      RedrivePolicy: { deadLetterTargetArn: !GetAtt DeadLetters.Arn, maxReceiveCount: 5 }
+  JobQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      SqsManagedSseEnabled: true
+      VisibilityTimeout: 960                            # job timeout + 60 s: a crashed job is retried after 16 min instead of 90
+      RedrivePolicy: { deadLetterTargetArn: !GetAtt DeadLetters.Arn, maxReceiveCount: 5 }
+  DeadLetters: { Type: AWS::SQS::Queue, Properties: { SqsManagedSseEnabled: true, MessageRetentionPeriod: 1209600 } }
+  QueuePolicy:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      Queues: [!Ref EventQueue, !Ref JobQueue, !Ref DeadLetters]
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: events.amazonaws.com }
+            Action: sqs:SendMessage
+            Resource: [!GetAtt EventQueue.Arn, !GetAtt JobQueue.Arn, !GetAtt DeadLetters.Arn]
+            Condition: { ArnEquals: { "aws:SourceArn": [!GetAtt EventRule.Arn, !GetAtt JobRule.Arn] } }
+
+  EventFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      DockerContext: ..
+      Dockerfile: aws/Dockerfile
+      DockerTag: backend
+    Properties:
+      PackageType: Image
+      ImageConfig: { Command: [backend.app.workers.aws.events] }
+      MemorySize: 1024
+      Timeout: 60
+      LoggingConfig: { LogGroup: !Ref WorkerLogs }
+      Policies: [!Ref TableAccess, !Ref DocumentsRead, !Ref AlertPublish]
+      Events:
+        Queue: { Type: SQS, Properties: { Queue: !GetAtt EventQueue.Arn, BatchSize: 10, FunctionResponseTypes: [ReportBatchItemFailures], ScalingConfig: { MaximumConcurrency: 5 } } }
+
+  JobFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      DockerContext: ..
+      Dockerfile: aws/Dockerfile
+      DockerTag: backend
+    Properties:
+      PackageType: Image
+      ImageConfig: { Command: [backend.app.workers.aws.jobs] }
+      MemorySize: 3008                                  # about 1.7 vCPU for the solver; new accounts may not allow more
+      Timeout: 900
+      EphemeralStorage: { Size: 1024 }
+      LoggingConfig: { LogGroup: !Ref WorkerLogs }
+      Policies:
+        - !Ref TableAccess
+        - Version: "2012-10-17"
+          Statement:
+            - { Effect: Allow, Action: [s3:GetObject, s3:PutObject], Resource: !Sub "${Documents.Arn}/plans/*" }
+      Events:
+        Queue: { Type: SQS, Properties: { Queue: !GetAtt JobQueue.Arn, BatchSize: 1, FunctionResponseTypes: [ReportBatchItemFailures], ScalingConfig: { MaximumConcurrency: 2 } } }
+
+  SweeperFunction:                                      # expires reservations, resumes interrupted work, republishes pending events
+    Type: AWS::Serverless::Function
+    Metadata:
+      DockerContext: ..
+      Dockerfile: aws/Dockerfile
+      DockerTag: backend
+    Properties:
+      PackageType: Image
+      ImageConfig: { Command: [backend.app.workers.aws.sweeper] }
+      MemorySize: 512
+      Timeout: 120
+      LoggingConfig: { LogGroup: !Ref WorkerLogs }
+      Policies: [!Ref TableAccess, !Ref DocumentsRead, !Ref EventPublish]
+      Events:
+        EveryTwoMinutes: { Type: Schedule, Properties: { Schedule: rate(2 minutes), RetryPolicy: { MaximumRetryAttempts: 0 } } }
+  WorkerLogs: { Type: AWS::Logs::LogGroup, DeletionPolicy: Delete, UpdateReplacePolicy: Delete, Properties: { RetentionInDays: !Ref LogRetentionDays } }
+
+  # ------------------------------------------------------------------ alerts
+  Alerts: { Type: AWS::SNS::Topic, Properties: { TopicName: !Sub "wintergrid-alerts-${Stage}" } }
+  AlertSubscription: { Type: AWS::SNS::Subscription, Condition: HasEmail, Properties: { TopicArn: !Ref Alerts, Protocol: email, Endpoint: !Ref AlertEmail } }
+  Budget:                                               # a warning, not a limit: AWS keeps charging above it
+    Type: AWS::Budgets::Budget
+    Condition: HasEmail
+    Properties:
+      Budget:
+        BudgetName: !Sub "wintergrid-${Stage}"
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit: { Amount: !Ref MonthlyBudgetUsd, Unit: USD }
+      NotificationsWithSubscribers:
+        - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 50 }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref AlertEmail }]
+        - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 80 }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref AlertEmail }]
+        - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 100 }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref AlertEmail }]
+  DeadLetterAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: An event or job failed every retry
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions: [{ Name: QueueName, Value: !GetAtt DeadLetters.QueueName }]
+      Statistic: Maximum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref Alerts]
+  ApiErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: The API function is failing
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions: [{ Name: FunctionName, Value: !Ref ApiFunction }]
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 5
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref Alerts]
+
+Outputs:
+  ApiUrl: { Value: !Sub "https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com/api/v1" }
+  TableName: { Value: !Ref Table }
+  DocumentsBucket: { Value: !Ref Documents }
+  UserPoolId: { Value: !Ref UserPool }
+  UserPoolClientId: { Value: !Ref WebClient }
+  DeadLetterQueueUrl: { Value: !Ref DeadLetters }

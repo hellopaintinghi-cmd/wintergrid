@@ -1,0 +1,33 @@
+# Optional alternative to scripts/start_backend.py for machines with Docker. Local use only.
+services:
+  dynamodb:
+    image: amazon/dynamodb-local:latest
+    command: ["-jar", "DynamoDBLocal.jar", "-inMemory", "-sharedDb"]
+    ports: ["127.0.0.1:8123:8000"]
+  seed:
+    build: &build { context: ., dockerfile: backend/Dockerfile.local }
+    command: ["sh", "-c", "for i in 1 2 3 4 5; do python scripts/seed_database.py && exit 0; sleep 2; done; exit 1"]
+    environment: &env
+      WINTERGRID_ENV: local
+      WINTERGRID_AUTH_MODE: dev
+      WINTERGRID_TABLE: wintergrid-local
+      DYNAMODB_ENDPOINT: http://dynamodb:8000
+      WINTERGRID_BLOB_DIR: /shared/blobs
+      WINTERGRID_DEV_SECRET_FILE: /shared/dev_jwt_secret
+      WINTERGRID_CORS_ORIGINS: http://localhost:5173,http://localhost:3000
+    volumes: &vol ["shared:/shared"]
+    depends_on: [dynamodb]
+  api:
+    build: *build
+    command: ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment: *env
+    volumes: *vol
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: { seed: { condition: service_completed_successfully } }
+  worker:
+    build: *build
+    command: ["python", "-m", "backend.app.workers.local"]
+    environment: *env
+    volumes: *vol
+    depends_on: { seed: { condition: service_completed_successfully } }
+volumes: { shared: {} }

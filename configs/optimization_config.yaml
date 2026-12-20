@@ -1,0 +1,79 @@
+# WinterGrid — Part 4: allocation, volunteer assignment & routing configuration.
+version: "opt-1.0.0"
+random_seed: 42
+paths:
+  artifacts: optimization/artifacts
+  outputs: data/processed/optimization
+
+resources: [blankets, food_packages, warm_clothing]      # transported; shelter beds are PLACED, not transported
+# Vehicle capacity is in Part 1 "relief units per trip". ASSUMPTION: 1 unit = the bulk of one blanket.
+load_units: {blankets: 1.0, food_packages: 0.5, warm_clothing: 0.5}
+# Relative importance of one item in the objective (planning assumption, not a humanitarian standard).
+essential_weights: {blankets: 1.0, food_packages: 0.8, warm_clothing: 0.7}
+
+demand:
+  default_horizon_hours: 72
+  default_mode: expected                  # expected (point) | conservative (P90 per day) | custom
+emergency_reserve_fraction: 0.05          # of unreserved stock per centre & resource, reported as reserved
+
+destinations:
+  # Each zone has one hypothetical community distribution point (CDP) at the road node nearest its centroid.
+  # Shelters receive their own verified requests; the rest of the zone's demand goes to the CDP.
+  cdp_hours: "08:00-20:00"
+  cdp_storage_units: 4000
+  shelter_storage_units_per_bed: 6
+  shelter_beds_max_travel_km: 10.0
+
+roads:
+  # ASSUMED average speeds (km/h). Not live traffic.
+  speed_kmh: {trunk: 35, primary: 30, secondary: 25, tertiary: 22, unclassified: 18, residential: 15,
+              living_street: 10, link: 20}
+  snap_warning_m: 400                     # flagged as approximate above this
+  snap_max_m: 1500                        # treated as unroutable above this
+  max_leg_minutes: 90                     # centre → destination eligibility
+
+volunteers:
+  shifts: {weekdays: "08:00-18:00", weekends: "08:00-20:00", evenings: "17:00-22:00", flexible: "07:00-22:00"}
+  max_daily_hours: 8
+  soft_daily_hours: 5                     # routes longer than this are penalised (workload balance)
+  max_daily_km: {bicycle: 25, two_wheeler: 80, car: 100, van: 100, centre_vehicle: 100}
+  bicycle_speed_kmh: 12
+  # Available volunteers without a vehicle may drive an idle donation-centre vehicle (ASSUMPTION: licensed).
+  use_centre_vehicles: true
+  max_driver_commute_km: 8
+  handling_fixed_min: 3
+  handling_min_per_unit: 0.05
+
+shipments:
+  large_units: 120
+  medium_units: 60
+  small_units: 25
+  large_share: 0.55                       # share of each lane's load packed in large shipments
+
+solver:
+  mip_time_limit_s: 20
+  mip_relative_gap: 0.000001              # fairness and coverage stages
+  mip_distance_gap: 0.005                 # transport stage: 'optimal' means proven within 0.5%
+  mip_node_limit: 400                     # deterministic stop per stage
+  routing_solution_limit: 60              # deterministic stop
+  routing_time_limit_s: 40                # safety stop (a time-limited run is reported as such)
+  max_shipments_per_day: 170              # candidates offered to one day's routing problem
+  transport_efficiency: 0.60              # usable share of fleet capacity-minutes in the allocation stage
+  repair_threshold: 0.02                  # re-optimise once if more than this share of load is unroutable
+
+critical_threshold: 0.60                  # same as Part 3: coverage below 60% = critical
+coverage_floor: 0.65                      # 'balanced' secures this minimum per zone & resource first
+segments: {breaks: [0.6, 0.85, 1.0], weights: [1.0, 0.7, 0.5]}   # diminishing returns
+
+strategies:
+  max_coverage:           {segments: false, vulnerability: 0.0, verified: 0.0, min_coverage_stage: none}
+  vulnerability_priority: {segments: true,  vulnerability: 2.0, verified: 0.5, min_coverage_stage: none}
+  equity_first:           {segments: true,  vulnerability: 0.0, verified: 0.0, min_coverage_stage: full}
+  balanced:               {segments: true,  vulnerability: 0.5, verified: 0.3, min_coverage_stage: floor}
+coverage_loss_tolerance: 0.000001         # numerical slack only: distance never overrides coverage
+
+scenarios:
+  - {id: normal_winter, label: "Normal winter: baseline simulated demand"}
+  - {id: conservative_demand, label: "Normal winter planned on P90 demand", demand_mode: conservative}
+  - {id: severe_cold_wave, label: "HYPOTHETICAL -6 C severe cold wave", forecast_scenario: {id: severe, temperature_delta_c: -6, duration_days: 5, wind_delta_kmh: 8}}
+  - {id: supply_shortage, label: "HYPOTHETICAL 30% less stock", inventory_factor: 0.7}

@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+
+# Temporary
+*.log
+*.zip
+samconfig.toml
+
+# API response cache (re-creatable)
+data/cache/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+node_modules/
+dist/
+
+# Local emulator, development secret, blobs
+.local/
+.aws-sam/
+
+# Frontend
+frontend/test-results/
+frontend/playwright-report/
+*.tsbuildinfo
+.env.local

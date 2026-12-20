@@ -1,0 +1,10 @@
+.venv
+.local
+.git
+.env
+**/__pycache__
+frontend
+data/raw/*
+!data/raw/weather_history.csv
+data/cache
+ml/notebooks

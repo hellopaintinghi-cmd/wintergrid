@@ -1,0 +1,48 @@
+{
+  "version": "opt-1.0.0",
+  "graph": {
+    "nodes": 64159,
+    "directed_edges": 136206,
+    "unique_ways": 11923,
+    "strong_components": 420,
+    "weak_components": 47,
+    "largest_strong_component": 63472,
+    "share_in_largest": 0.9893,
+    "directed_length_km": 4098.7,
+    "ways_used": 11923,
+    "ways_excluded_by_access": 19,
+    "osm_timestamp": "2026-12-18T16:54:41Z"
+  },
+  "speed_assumptions_kmh": {
+    "trunk": 35,
+    "primary": 30,
+    "secondary": 25,
+    "tertiary": 22,
+    "unclassified": 18,
+    "residential": 15,
+    "living_street": 10,
+    "link": 20
+  },
+  "matrix": {
+    "key": "ebc9ad396e",
+    "n_points": 212,
+    "unroutable": [],
+    "approximate_snap": {
+      "DC11": 1315.7,
+      "V014": 614.4,
+      "V025": 470.9,
+      "V037": 730.5,
+      "V086": 550.6,
+      "V090": 473.9,
+      "V111": 691.7
+    },
+    "travel_time_basis": "assumed road-type speeds, no live traffic",
+    "centres": 12,
+    "destinations": 50,
+    "volunteers": 150,
+    "all_pairs_reachable": true,
+    "snap_m_median": 27.8,
+    "snap_m_max": 1315.7,
+    "centre_to_destination_km_mean": 11.41
+  }
+}

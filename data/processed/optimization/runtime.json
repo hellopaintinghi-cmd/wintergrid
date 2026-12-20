@@ -1,0 +1,308 @@
+{
+  "normal_winter|fcfs": {
+    "total_s": 10.63,
+    "allocation_s": 0.0,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic"
+    ]
+  },
+  "normal_winter|nearest_centre": {
+    "total_s": 19.45,
+    "allocation_s": 0.0,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "empty"
+    ]
+  },
+  "normal_winter|proportional": {
+    "total_s": 11.36,
+    "allocation_s": 0.0,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic"
+    ]
+  },
+  "normal_winter|greedy_vulnerability": {
+    "total_s": 10.64,
+    "allocation_s": 0.0,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic"
+    ]
+  },
+  "normal_winter|max_coverage": {
+    "total_s": 11.23,
+    "allocation_s": 0.036,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic"
+    ]
+  },
+  "normal_winter|vulnerability_priority": {
+    "total_s": 8.66,
+    "allocation_s": 0.051,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic"
+    ]
+  },
+  "normal_winter|equity_first": {
+    "total_s": 11.29,
+    "allocation_s": 0.048,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic"
+    ]
+  },
+  "normal_winter|balanced": {
+    "total_s": 12.75,
+    "allocation_s": 0.137,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic"
+    ]
+  },
+  "conservative_demand|fcfs": {
+    "total_s": 10.68,
+    "allocation_s": 0.0,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic"
+    ]
+  },
+  "conservative_demand|nearest_centre": {
+    "total_s": 26.07,
+    "allocation_s": 0.0,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "empty"
+    ]
+  },
+  "conservative_demand|proportional": {
+    "total_s": 13.3,
+    "allocation_s": 0.0,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "fallback_greedy",
+      "empty",
+      "empty"
+    ]
+  },
+  "conservative_demand|greedy_vulnerability": {
+    "total_s": 16.26,
+    "allocation_s": 0.0,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic"
+    ]
+  },
+  "conservative_demand|max_coverage": {
+    "total_s": 13.42,
+    "allocation_s": 0.148,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic"
+    ]
+  },
+  "conservative_demand|vulnerability_priority": {
+    "total_s": 26.6,
+    "allocation_s": 0.199,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "empty",
+      "empty"
+    ]
+  },
+  "conservative_demand|equity_first": {
+    "total_s": 21.57,
+    "allocation_s": 3.605,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic"
+    ]
+  },
+  "conservative_demand|balanced": {
+    "total_s": 25.14,
+    "allocation_s": 2.339,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "empty",
+      "empty"
+    ]
+  },
+  "severe_cold_wave|fcfs": {
+    "total_s": 23.81,
+    "allocation_s": 0.0,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic"
+    ]
+  },
+  "severe_cold_wave|nearest_centre": {
+    "total_s": 54.01,
+    "allocation_s": 0.0,
+    "routing": [
+      "feasible_time_limited",
+      "feasible_heuristic",
+      "empty"
+    ]
+  },
+  "severe_cold_wave|proportional": {
+    "total_s": 19.05,
+    "allocation_s": 0.0,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "empty",
+      "empty"
+    ]
+  },
+  "severe_cold_wave|greedy_vulnerability": {
+    "total_s": 17.03,
+    "allocation_s": 0.0,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic"
+    ]
+  },
+  "severe_cold_wave|max_coverage": {
+    "total_s": 20.98,
+    "allocation_s": 0.126,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic"
+    ]
+  },
+  "severe_cold_wave|vulnerability_priority": {
+    "total_s": 25.53,
+    "allocation_s": 0.166,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "empty",
+      "empty"
+    ]
+  },
+  "severe_cold_wave|equity_first": {
+    "total_s": 17.65,
+    "allocation_s": 2.66,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic"
+    ]
+  },
+  "severe_cold_wave|balanced": {
+    "total_s": 26.64,
+    "allocation_s": 3.305,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "empty",
+      "empty"
+    ]
+  },
+  "supply_shortage|fcfs": {
+    "total_s": 9.86,
+    "allocation_s": 0.0,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic"
+    ]
+  },
+  "supply_shortage|nearest_centre": {
+    "total_s": 21.89,
+    "allocation_s": 0.0,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "empty"
+    ]
+  },
+  "supply_shortage|proportional": {
+    "total_s": 8.05,
+    "allocation_s": 0.0,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic"
+    ]
+  },
+  "supply_shortage|greedy_vulnerability": {
+    "total_s": 5.87,
+    "allocation_s": 0.0,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic"
+    ]
+  },
+  "supply_shortage|max_coverage": {
+    "total_s": 8.63,
+    "allocation_s": 0.121,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic"
+    ]
+  },
+  "supply_shortage|vulnerability_priority": {
+    "total_s": 8.29,
+    "allocation_s": 0.164,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic"
+    ]
+  },
+  "supply_shortage|equity_first": {
+    "total_s": 12.25,
+    "allocation_s": 2.682,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic"
+    ]
+  },
+  "supply_shortage|balanced": {
+    "total_s": 13.17,
+    "allocation_s": 0.255,
+    "routing": [
+      "feasible_heuristic",
+      "feasible_heuristic",
+      "feasible_heuristic"
+    ]
+  }
+}

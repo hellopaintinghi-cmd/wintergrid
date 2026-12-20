@@ -1,0 +1,20 @@
+# Runtime of the API and workers (locally and in the Lambda image). Engines are used for inference only.
+fastapi>=0.115
+pydantic>=2.6
+boto3>=1.35
+PyJWT[crypto]>=2.9
+mangum>=0.19
+pandas>=2.2
+numpy>=1.26
+PyYAML>=6.0
+requests>=2.31
+scipy>=1.11
+scikit-learn>=1.4
+joblib>=1.3
+shapely>=2.0
+geopandas>=1.0
+pyogrio>=0.9
+networkx>=3.2
+ortools>=9.10
+xgboost>=2.0; platform_system != "Linux"
+xgboost-cpu>=2.0; platform_system == "Linux"

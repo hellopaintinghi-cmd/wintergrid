@@ -1,0 +1,8 @@
+{
+  "first_call_forecast_ms": 53.0,
+  "forecast_all_zones": 56.7,
+  "forecast_zone": 30.7,
+  "estimate_shortages": 84.0,
+  "explain_forecast": 25.4,
+  "simulate_scenario": 172.4
+}

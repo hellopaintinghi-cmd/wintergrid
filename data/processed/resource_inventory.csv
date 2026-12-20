@@ -1,0 +1,13 @@
+centre_id,centre_name,zone_id,latitude,longitude,blankets_stock,food_packages_stock,warm_clothing_stock,available_stock_total,storage_capacity_units,vehicle_count,vehicle_capacity_units,operating_hours,data_type
+DC01,Demo Donation Centre 01,Z08,25.471694,81.820509,733,3890,489,5112,9591,5,600,08:00-20:00,synthetic
+DC02,Demo Donation Centre 02,Z10,25.464887,81.867006,962,3433,1763,6158,8752,2,400,07:00-22:00,synthetic
+DC03,Demo Donation Centre 03,Z14,25.445134,81.815482,622,1898,1435,3955,6181,2,400,08:00-20:00,synthetic
+DC04,Demo Donation Centre 04,Z28,25.386463,81.883651,1721,3448,1036,6205,8012,3,180,07:00-22:00,synthetic
+DC05,Demo Donation Centre 05,Z26,25.38879,81.826202,2291,1454,529,4274,8472,1,60,07:00-22:00,synthetic
+DC06,Demo Donation Centre 06,Z13,25.44127,81.798119,910,956,1357,3223,4979,3,600,08:00-20:00,synthetic
+DC07,Demo Donation Centre 07,Z21,25.41978,81.844173,1849,1300,1562,4711,6673,5,1000,08:00-20:00,synthetic
+DC08,Demo Donation Centre 08,Z19,25.412551,81.791707,1902,2806,899,5607,9839,5,300,07:00-22:00,synthetic
+DC09,Demo Donation Centre 09,Z27,25.386887,81.85218,1348,3733,869,5950,10003,1,200,08:00-20:00,synthetic
+DC10,Demo Donation Centre 10,Z23,25.412455,81.895178,1642,2140,559,4341,5373,2,120,08:00-20:00,synthetic
+DC11,Demo Donation Centre 11,Z02,25.493271,81.823922,2169,1031,1283,4483,5566,1,120,07:00-22:00,synthetic
+DC12,Demo Donation Centre 12,Z22,25.416902,81.883185,805,3330,324,4459,8321,5,1000,09:00-18:00,synthetic

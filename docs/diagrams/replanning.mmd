@@ -1,0 +1,21 @@
+sequenceDiagram
+  participant S as Shelter manager
+  participant API as API
+  participant DB as DynamoDB
+  participant E as EventBridge + SQS
+  participant J as Optimiser
+  participant C as Coordinator
+  S->>API: need changed
+  API->>DB: need + event in one transaction
+  DB->>E: stream, publisher
+  E->>J: replan the affected plan once
+  J->>DB: read stock, needs, loads on the road
+  Note over J: Delivered and travelling loads are fixed.<br/>Every further change has a cost.
+  J->>DB: proposal with all differences
+  DB-->>C: notification
+  alt approve
+    C->>API: approve
+    API->>DB: swap reservations, inform volunteers
+  else reject
+    C->>API: reject, the old plan continues
+  end

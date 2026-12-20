@@ -1,0 +1,9 @@
+# Local server, emulator runtime and tests
+-r requirements.txt
+uvicorn>=0.30
+httpx>=0.27
+pytest>=8.0
+moto[s3,sns,events,sqs,server]>=5.0
+cfn-lint>=1.10
+jdk4py>=21
+botocore[crt]   # lets the deployment scripts use the browser sign-in of `aws login`

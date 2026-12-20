@@ -1,0 +1,55 @@
+{
+ "environment": "DynamoDB Local (not AWS)",
+ "checks": {
+  "exactly one request succeeds, the other gets HTTP 409": true,
+  "stock is never overbooked": true,
+  "every duplicate returns the original reservation (HTTP 200)": true,
+  "duplicates consume nothing": true,
+  "reusing a key for a different request is refused": true,
+  "stock is released exactly once": true,
+  "the ledger is conserved": true,
+  "stress: reserved stock equals the confirmed reservations": true,
+  "stress: available + reserved = 1,000 and nothing is negative": true,
+  "stress: no server errors": true
+ },
+ "story": {
+  "won": [
+   50
+  ],
+  "statuses": [
+   409,
+   201
+  ],
+  "available": 50,
+  "reserved": 50
+ },
+ "final_inventory": {
+  "available": 100,
+  "reserved": 0,
+  "in_transit": 0,
+  "delivered": 0,
+  "unavailable": 0,
+  "written_off": 633,
+  "received_total": 733
+ },
+ "stress": {
+  "requests": 1875,
+  "parallel": 60,
+  "status_codes": {
+   "200": 36,
+   "201": 82,
+   "409": 1757
+  },
+  "reservations": 82,
+  "blankets_reserved": 1000,
+  "available_left": 0,
+  "seconds": 6.92,
+  "requests_per_second": 270.8,
+  "latency_ms": {
+   "p50": 176.4,
+   "p95": 541.0,
+   "max": 1421.8
+  }
+ },
+ "passed": true
+}

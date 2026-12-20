@@ -1,0 +1,99 @@
+# WinterGrid — Part 3: resource demand & shortage forecasting configuration.
+version: "fc-1.0.0"
+random_seed: 42
+
+paths:
+  artifacts: ml/models/forecasting
+  outputs: data/processed/forecasting
+
+# Forecast issuance convention: a forecast is ISSUED at the end of day t0 (23:59 IST).
+# Information available: demand and observed weather up to and including t0, static zone data,
+# and (operationally) a weather FORECAST for t0+1..t0+3. Target date = t0 + h days.
+horizons_days: [1, 2, 3]            # = 24 h, 48 h, 72 h
+min_history_days: 14                # issuance needs ≥14 days of same-season demand history (lag 14)
+issuance_time_local: "23:59"
+
+resources:
+  blankets:      {column: blankets_demand,      unit: blankets,       kind: durable_item,  aggregate: sum}
+  food_packages: {column: food_packages_demand, unit: food packages,  kind: consumable,    aggregate: sum}
+  warm_clothing: {column: warm_clothing_demand, unit: clothing items, kind: durable_item,  aggregate: sum}
+  shelter_beds:  {column: shelter_beds_demand,  unit: occupied beds,  kind: occupancy,     aggregate: peak}
+
+# Target-date weather used as model input.
+#  simulated_forecast: observed target-day weather + Gaussian error growing with lead time
+#                      (documented forecast-error simulation; there are no archived forecasts).
+#  persistence:        last observed day carried forward (offline fallback).
+#  oracle:             observed target-day weather; EXPERIMENT ONLY, never operational.
+operational_weather_mode: simulated_forecast
+forecast_error_sd:                  # per lead day 1, 2, 3 (assumed typical NWP 2 m errors)
+  temp_min_c:          [1.2, 1.6, 2.0]
+  temp_max_c:          [1.2, 1.6, 2.0]
+  apparent_temp_mean_c: [1.5, 2.0, 2.5]
+  wind_speed_max_kmh:  [2.5, 3.5, 4.5]
+  humidity_mean_pct:   [5.0, 7.0, 9.0]
+  precipitation_mm:    [1.0, 1.5, 2.0]
+
+feature_groups: [history, weather, demographics, vulnerability]
+
+models:
+  candidates: [ridge, random_forest, hist_gradient_boosting, xgboost]
+  search:
+    ridge: [{alpha: 1.0}, {alpha: 10.0}, {alpha: 100.0}]
+    random_forest: [{max_depth: 12, min_samples_leaf: 5}, {max_depth: 20, min_samples_leaf: 3}]
+    hist_gradient_boosting:
+      - {learning_rate: 0.05, max_leaf_nodes: 31, max_iter: 400, loss: squared_error}
+      - {learning_rate: 0.05, max_leaf_nodes: 31, max_iter: 400, loss: poisson}
+    xgboost:
+      - {learning_rate: 0.05, max_depth: 5, n_estimators: 500, objective: "reg:squarederror"}
+      - {learning_rate: 0.05, max_depth: 5, n_estimators: 500, objective: "count:poisson"}
+      - {learning_rate: 0.05, max_depth: 7, n_estimators: 500, objective: "count:poisson"}
+  # Rolling-origin backtest folds inside the training period (train on seasons ≤ X, evaluate next season).
+  backtest_eval_seasons: ["2022-23", "2023-24"]
+  deep_learning:
+    enabled: true
+    architecture: gru
+    epochs: 25
+    hidden: 32
+    batch_size: 256
+    lr: 0.003
+
+uncertainty:
+  method: scaled_split_conformal     # calibrated on the VALIDATION period (models fit on train only)
+  quantiles: [0.10, 0.50, 0.90]
+  ood_interval_inflation: 1.5        # widen intervals when inputs fall outside the training range
+
+ood:
+  lower_pct: 0.5
+  upper_pct: 99.5
+  watch_features: [obs_temp_min_c, obs_apparent_temp_mean_c, fc_temp_min_c, fc_apparent_temp_mean_c,
+                   fc_wind_speed_max_kmh, obs_consecutive_cold_days]
+
+shortage:
+  service_radius_km: 5.0
+  # Provisional planning labels (NOT official humanitarian thresholds). Coverage = supply / demand.
+  categories:
+    adequately_supplied: "supply covers the UPPER (P90) demand estimate"
+    potential_shortage: "supply covers the central forecast but not the upper estimate"
+    high_shortage: "supply covers >= 60% of the central forecast"
+    critical_shortage: "supply covers < 60% of the central forecast"
+  high_threshold: 0.60
+
+weather_api:
+  base_url: https://api.open-meteo.com/v1/forecast
+  daily: [temperature_2m_max, temperature_2m_min, temperature_2m_mean, apparent_temperature_mean,
+          relative_humidity_2m_mean, wind_speed_10m_max, precipitation_sum]
+  timeout_s: 20
+  max_retries: 3
+  cache_ttl_hours: 3
+
+demo:
+  issuance_date: "2026-01-12"        # within the test period, during a cold spell (see notebook)
+
+scenarios:
+  - {id: baseline, label: "Baseline (no change)"}
+  - {id: cold_minus_2, label: "HYPOTHETICAL -2 °C", temperature_delta_c: -2, duration_days: 2}
+  - {id: cold_minus_4, label: "HYPOTHETICAL -4 °C cold wave, 3 days", temperature_delta_c: -4, duration_days: 3, wind_delta_kmh: 4}
+  - {id: cold_minus_6, label: "HYPOTHETICAL -6 °C severe cold wave, 5 days", temperature_delta_c: -6, duration_days: 5, wind_delta_kmh: 8}
+  - {id: severe_plus_population, label: "HYPOTHETICAL -6 °C + 20% more vulnerable residents", temperature_delta_c: -6, duration_days: 5, wind_delta_kmh: 8, vulnerable_population_factor: 1.2}
+  - {id: severe_supply_shock, label: "HYPOTHETICAL -6 °C + 30% less inventory & shelter capacity", temperature_delta_c: -6, duration_days: 5, wind_delta_kmh: 8, inventory_factor: 0.7, shelter_capacity_factor: 0.7}
+  - {id: severe_with_donations, label: "HYPOTHETICAL -6 °C + 3,000 donated blankets & 5,000 food packages", temperature_delta_c: -6, duration_days: 5, wind_delta_kmh: 8, additional_inventory: {blankets: 3000, food_packages: 5000}}

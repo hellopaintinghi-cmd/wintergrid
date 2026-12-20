@@ -1,0 +1,470 @@
+{
+ "environment": "local: DynamoDB Local, local worker, development sign-in",
+ "data_status": "simulation_based",
+ "steps": [
+  {
+   "step": "Seeded city",
+   "summary": "30 zones, 12 centres, 20 shelters; synthetic data."
+  },
+  {
+   "step": "Hypothetical severe cold wave (-6 \u00b0C, 3 days)",
+   "summary": "City demand for goods on day 3 rises from 13,992 to 26,487 items.",
+   "city_demand": {
+    "blankets|24h": {
+     "baseline": 4572.2,
+     "scenario": 9550.5,
+     "change_pct": 108.88
+    },
+    "blankets|48h": {
+     "baseline": 3816.4,
+     "scenario": 8111.3,
+     "change_pct": 112.54
+    },
+    "blankets|72h": {
+     "baseline": 4287.1,
+     "scenario": 8182.6,
+     "change_pct": 90.86
+    },
+    "food_packages|24h": {
+     "baseline": 7500.0,
+     "scenario": 15204.8,
+     "change_pct": 102.73
+    },
+    "food_packages|48h": {
+     "baseline": 5973.5,
+     "scenario": 13029.6,
+     "change_pct": 118.12
+    },
+    "food_packages|72h": {
+     "baseline": 6703.0,
+     "scenario": 12872.8,
+     "change_pct": 92.05
+    },
+    "shelter_beds|24h": {
+     "baseline": 1781.9,
+     "scenario": 3088.0,
+     "change_pct": 73.3
+    },
+    "shelter_beds|48h": {
+     "baseline": 1327.3,
+     "scenario": 2700.1,
+     "change_pct": 103.43
+    },
+    "shelter_beds|72h": {
+     "baseline": 1317.9,
+     "scenario": 2594.9,
+     "change_pct": 96.89
+    },
+    "warm_clothing|24h": {
+     "baseline": 3017.2,
+     "scenario": 5419.0,
+     "change_pct": 79.6
+    },
+    "warm_clothing|48h": {
+     "baseline": 2712.8,
+     "scenario": 5698.8,
+     "change_pct": 110.07
+    },
+    "warm_clothing|72h": {
+     "baseline": 3002.2,
+     "scenario": 5431.7,
+     "change_pct": 80.93
+    }
+   }
+  },
+  {
+   "step": "Shortages",
+   "summary": "Unmet demand by day 3 rises from 6,093 to 28,990 units (centre stock within 5 km of each zone)."
+  },
+  {
+   "step": "Optimisation job",
+   "summary": {
+    "total_need": 83499,
+    "coverage": 0.6655,
+    "mean_zone_coverage": 0.6601,
+    "unmet_by_resource": {
+     "food_packages": 13156,
+     "blankets": 9732,
+     "warm_clothing": 5043
+    },
+    "vulnerability_weighted_unmet": 26934.3047,
+    "assignments": 510,
+    "total_delivered": 55568,
+    "total_unmet": 27931,
+    "min_zone_coverage": 0.6373,
+    "beds_needed": 3135,
+    "coverage_disparity": 0.0862,
+    "volunteers_used": 35,
+    "allocated_by_resource": {
+     "food_packages": 27952,
+     "blankets": 16110,
+     "warm_clothing": 11506
+    },
+    "routes": 72,
+    "runtime_seconds": 14.59,
+    "road_km": 4571.751,
+    "verified_feasible": true,
+    "critical_zone_resource_pairs": 0,
+    "beds_placed": 1820,
+    "duty_hours": 309.2798
+   },
+   "seconds": 104.56
+  },
+  {
+   "step": "Comparison with simple rules",
+   "summary": "coverage / lowest zone / critical zone-resource pairs\n      optimised               66.5%  63.7%    0\n      fcfs                    66.5%   0.0%   39\n      nearest_centre          43.9%   0.0%   53\n      proportional            66.5%  65.3%    0\n      greedy_vulnerability    66.5%   0.0%   39",
+   "table": {
+    "optimised": {
+     "total_need": 83499.0,
+     "total_delivered": 55568.0,
+     "total_unmet": 27931.0,
+     "coverage": 0.6655,
+     "min_zone_coverage": 0.6373,
+     "mean_zone_coverage": 0.6601,
+     "coverage_disparity": 0.0862,
+     "critical_zone_resource_pairs": 0,
+     "vulnerability_weighted_unmet": 26934.3047,
+     "allocated_by_resource": {
+      "blankets": 16110,
+      "food_packages": 27952,
+      "warm_clothing": 11506
+     },
+     "unmet_by_resource": {
+      "blankets": 9732,
+      "food_packages": 13156,
+      "warm_clothing": 5043
+     },
+     "road_km": 4571.751,
+     "duty_hours": 309.2798,
+     "assignments": 510,
+     "routes": 72,
+     "volunteers_used": 35,
+     "beds_needed": 3135,
+     "beds_placed": 1820,
+     "runtime_seconds": 14.59,
+     "verified_feasible": true
+    },
+    "fcfs": {
+     "total_need": 83499.0,
+     "total_delivered": 55570.0,
+     "total_unmet": 27929.0,
+     "coverage": 0.6655,
+     "min_zone_coverage": 0.0,
+     "mean_zone_coverage": 0.578,
+     "coverage_disparity": 1.0,
+     "critical_zone_resource_pairs": 39,
+     "vulnerability_weighted_unmet": 27274.9124,
+     "allocated_by_resource": {
+      "blankets": 16110,
+      "food_packages": 27954,
+      "warm_clothing": 11506
+     },
+     "unmet_by_resource": {
+      "blankets": 9732,
+      "food_packages": 13154,
+      "warm_clothing": 5043
+     },
+     "road_km": 4606.372,
+     "duty_hours": 304.5605,
+     "assignments": 488,
+     "routes": 68,
+     "volunteers_used": 33,
+     "beds_needed": 3135,
+     "beds_placed": 1820,
+     "runtime_seconds": 19.69,
+     "verified_feasible": true
+    },
+    "nearest_centre": {
+     "total_need": 83499.0,
+     "total_delivered": 36686.0,
+     "total_unmet": 46813.0,
+     "coverage": 0.4394,
+     "min_zone_coverage": 0.0,
+     "mean_zone_coverage": 0.4369,
+     "coverage_disparity": 1.0,
+     "critical_zone_resource_pairs": 53,
+     "vulnerability_weighted_unmet": 45052.8898,
+     "allocated_by_resource": {
+      "blankets": 9662,
+      "food_packages": 18156,
+      "warm_clothing": 8868
+     },
+     "unmet_by_resource": {
+      "blankets": 16180,
+      "food_packages": 22952,
+      "warm_clothing": 7681
+     },
+     "road_km": 688.352,
+     "duty_hours": 106.9202,
+     "assignments": 308,
+     "routes": 33,
+     "volunteers_used": 21,
+     "beds_needed": 3135,
+     "beds_placed": 1820,
+     "runtime_seconds": 38.1,
+     "verified_feasible": true
+    },
+    "proportional": {
+     "total_need": 83499.0,
+     "total_delivered": 55494.0,
+     "total_unmet": 28005.0,
+     "coverage": 0.6646,
+     "min_zone_coverage": 0.6533,
+     "mean_zone_coverage": 0.6597,
+     "coverage_disparity": 0.0081,
+     "critical_zone_resource_pairs": 0,
+     "vulnerability_weighted_unmet": 27040.5646,
+     "allocated_by_resource": {
+      "blankets": 16082,
+      "food_packages": 27933,
+      "warm_clothing": 11479
+     },
+     "unmet_by_resource": {
+      "blankets": 9760,
+      "food_packages": 13175,
+      "warm_clothing": 5070
+     },
+     "road_km": 4944.681,
+     "duty_hours": 322.2772,
+     "assignments": 519,
+     "routes": 76,
+     "volunteers_used": 35,
+     "beds_needed": 3135,
+     "beds_placed": 1820,
+     "runtime_seconds": 13.53,
+     "verified_feasible": true
+    },
+    "greedy_vulnerability": {
+     "total_need": 83499.0,
+     "total_delivered": 55570.0,
+     "total_unmet": 27929.0,
+     "coverage": 0.6655,
+     "min_zone_coverage": 0.0,
+     "mean_zone_coverage": 0.5744,
+     "coverage_disparity": 1.0,
+     "critical_zone_resource_pairs": 39,
+     "vulnerability_weighted_unmet": 25635.8007,
+     "allocated_by_resource": {
+      "blankets": 16110,
+      "food_packages": 27954,
+      "warm_clothing": 11506
+     },
+     "unmet_by_resource": {
+      "blankets": 9732,
+      "food_packages": 13154,
+      "warm_clothing": 5043
+     },
+     "road_km": 4654.271,
+     "duty_hours": 306.1163,
+     "assignments": 486,
+     "routes": 67,
+     "volunteers_used": 33,
+     "beds_needed": 3135,
+     "beds_placed": 1820,
+     "runtime_seconds": 16.12,
+     "verified_feasible": true
+    }
+   }
+  },
+  {
+   "step": "Approval",
+   "summary": "Plan is approved; stock reserved in 16 atomic batches: 55,568 items."
+  },
+  {
+   "step": "Conflicting claims",
+   "summary": "5 volunteers claim PLN-39fcfcadd67e4b9d.S0397 at once \u2192 [200, 409, 409, 409, 409]"
+  },
+  {
+   "step": "Pickup",
+   "summary": "DC12 hands over {'food_packages': 79} with a six-digit code; the load is in transit."
+  },
+  {
+   "step": "Requirement changes",
+   "summary": "SH01 received 51 blankets from a local donor; outstanding falls from 64 to 13."
+  },
+  {
+   "step": "Reallocation proposal",
+   "summary": "SH01 now needs 13 blankets (was 64). 0 completed and 1 in-transit deliveries stay untouched. 507 open deliveries are unchanged, 0 change volunteer or time, 2 are cancelled and 14 are new. Unmet need 27931 \u2192 27878 items; planned distance 4572 \u2192 4682 km. Nothing changes until a coordinator approves.",
+   "seconds_after_change": 1.7,
+   "counts": {
+    "new": 14,
+    "cancelled": 2,
+    "modified": 0,
+    "unchanged": 507,
+    "completed_preserved": 0,
+    "in_transit_preserved": 1
+   }
+  },
+  {
+   "step": "Revised plan approved",
+   "summary": "Version 2 is approved; version 1 is superseded."
+  },
+  {
+   "step": "Delivery confirmed twice by the shelter",
+   "summary": "SH07 outstanding {'blankets': 75, 'food_packages': 228, 'warm_clothing': 15} \u2192 {'blankets': 75, 'food_packages': 149, 'warm_clothing': 15}"
+  },
+  {
+   "step": "Final inventory",
+   "summary": "{\"available\": 2908, \"reserved\": 55491, \"in_transit\": 0, \"delivered\": 79, \"unavailable\": 0, \"written_off\": 0, \"received_total\": 58478}",
+   "totals": {
+    "available": 2908,
+    "reserved": 55491,
+    "in_transit": 0,
+    "delivered": 79,
+    "unavailable": 0,
+    "written_off": 0,
+    "received_total": 58478
+   }
+  },
+  {
+   "step": "Audit trail of the delivery",
+   "summary": "claimed (volunteer) \u2192 pickup_confirmed (volunteer) \u2192 in_transit (volunteer) \u2192 delivered (shelter_manager)",
+   "audit": [
+    {
+     "audit_id": "282408872997",
+     "at": "2026-12-19T13:05:42.815Z",
+     "entity": "assignment",
+     "entity_id": "PLN-39fcfcadd67e4b9d.S0397",
+     "action": "delivered",
+     "actor": "dev-shelter-SH07",
+     "role": "shelter_manager",
+     "details": {
+      "items": {
+       "food_packages": 79
+      },
+      "requests": {
+       "REQ-SH07-seed-food_packages": 79
+      }
+     },
+     "correlation_id": "cd5d8b8c9b39444eb17da28178e9c705"
+    },
+    {
+     "audit_id": "906bef4585f0",
+     "at": "2026-12-19T13:05:40.653Z",
+     "entity": "assignment",
+     "entity_id": "PLN-39fcfcadd67e4b9d.S0397",
+     "action": "in_transit",
+     "actor": "dev-volunteer-V065",
+     "role": "volunteer",
+     "details": {},
+     "correlation_id": "b5097054f3e14742a2aa69a7011f592d"
+    },
+    {
+     "audit_id": "36989daddb82",
+     "at": "2026-12-19T13:05:40.648Z",
+     "entity": "assignment",
+     "entity_id": "PLN-39fcfcadd67e4b9d.S0397",
+     "action": "pickup_confirmed",
+     "actor": "dev-volunteer-V065",
+     "role": "volunteer",
+     "details": {
+      "items": {
+       "food_packages": 79
+      }
+     },
+     "correlation_id": "135ab0d722ca4e5abf93e5f6380f4a87"
+    },
+    {
+     "audit_id": "98aba87eddd2",
+     "at": "2026-12-19T13:05:40.595Z",
+     "entity": "assignment",
+     "entity_id": "PLN-39fcfcadd67e4b9d.S0397",
+     "action": "claimed",
+     "actor": "dev-volunteer-V065",
+     "role": "volunteer",
+     "details": {
+      "volunteer_id": "V065"
+     },
+     "correlation_id": "6e5bbdc004f044e0bcbf46ea9f513d85"
+    }
+   ]
+  },
+  {
+   "step": "Coordinator notifications",
+   "summary": "optimization_completed   Plan ready for review\n      potential_shortage       Potential shortage\n      shelter_demand_changed   Shelter requirement changed\n      reallocation_proposed    Revised plan needs your approval\n      delivery_status          Delivery completed",
+   "notifications": [
+    "delivery_status",
+    "reallocation_proposed",
+    "shelter_demand_changed",
+    "potential_shortage",
+    "optimization_completed"
+   ]
+  }
+ ],
+ "checks": {
+  "submitting the job twice creates one job": true,
+  "simulation and proposal consumed no stock": true,
+  "a hypothetical plan cannot be approved by accident": true,
+  "reserved stock equals the plan": true,
+  "every load is open for claiming": true,
+  "exactly one volunteer gets the delivery": true,
+  "volunteers never see confirmation codes": true,
+  "delivery before pickup is refused": true,
+  "the in-transit delivery is preserved": true,
+  "nothing was redirected without approval": true,
+  "the delivery counts once": true,
+  "a delivered load cannot be changed": true,
+  "every unit is accounted for": true,
+  "delivered stock equals the one delivery": true,
+  "the proposal and the delivery were notified": true,
+  "no event is stuck": true
+ },
+ "latency": {
+  "/auth/me": {
+   "p50_ms": 1.2,
+   "p95_ms": 1.4,
+   "kb": 0.2
+  },
+  "/zones": {
+   "p50_ms": 1.2,
+   "p95_ms": 1.3,
+   "kb": 4.5
+  },
+  "/vulnerability/map": {
+   "p50_ms": 1.4,
+   "p95_ms": 1.6,
+   "kb": 20.9
+  },
+  "/forecasts?horizon=24": {
+   "p50_ms": 1.8,
+   "p95_ms": 2.0,
+   "kb": 58.9
+  },
+  "/shortages": {
+   "p50_ms": 93.6,
+   "p95_ms": 131.5,
+   "kb": 79.7
+  },
+  "/overview": {
+   "p50_ms": 125.0,
+   "p95_ms": 163.1,
+   "kb": 34.9
+  },
+  "/centres/DC01/inventory": {
+   "p50_ms": 2.2,
+   "p95_ms": 2.4,
+   "kb": 1.1
+  },
+  "/assignments/available": {
+   "p50_ms": 5.2,
+   "p95_ms": 5.5,
+   "kb": 38.3
+  },
+  "/plans/{id}": {
+   "p50_ms": 41.2,
+   "p95_ms": 79.5,
+   "kb": 638.5
+  },
+  "/plans/{id}/routes": {
+   "p50_ms": 209.9,
+   "p95_ms": 210.6,
+   "kb": 2642.7
+  },
+  "/notifications": {
+   "p50_ms": 1.9,
+   "p95_ms": 2.4,
+   "kb": 2.3
+  }
+ },
+ "passed": true
+}

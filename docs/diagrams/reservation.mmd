@@ -1,0 +1,20 @@
+sequenceDiagram
+  participant A as Team A
+  participant B as Team B
+  participant API as API
+  participant DB as DynamoDB
+  Note over DB: 100 blankets free
+  par at the same moment
+    A->>API: reserve 70, key K1
+  and
+    B->>API: reserve 50, key K2
+  end
+  API->>DB: Transaction A: free ≥ 70? then −70, reservation, audit, event
+  DB-->>API: committed, 30 free
+  API->>DB: Transaction B: free ≥ 50?
+  DB-->>API: condition failed, nothing written
+  API-->>A: 201 reserved
+  API-->>B: 409 not enough stock, 30 left
+  Note over A,API: The answer is lost, so A sends K1 again
+  A->>API: reserve 70, key K1
+  API-->>A: 200 the same reservation, stock unchanged

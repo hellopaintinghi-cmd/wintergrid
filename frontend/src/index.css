@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-frost: #f7fafc;
+  --color-ice: #e3effc;
+  --color-lavender: #e8e7fa;
+  --color-navy: #15283f;
+  --color-slate: #586880;
+  --color-line: #dde6f0;
+  --color-action: #2f6cc0;
+  --color-action-deep: #24559b;
+  --color-teal: #159b83;
+  --color-teal-ink: #0c705e;
+  --color-amber: #e9a23b;
+  --color-amber-ink: #8a5200;
+  --color-red: #d94a55;
+  --color-red-ink: #b02f3b;
+  --shadow-float: 0 1px 2px rgb(21 40 63 / 0.06), 0 10px 30px -12px rgb(21 40 63 / 0.22);
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+}
+
+@layer base {
+  html { background: var(--color-frost); color: var(--color-navy); -webkit-font-smoothing: antialiased; }
+  body { font-family: var(--font-sans); font-size: 0.9375rem; line-height: 1.5; }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.015em; }
+  button, [role='button'], summary, select { cursor: pointer; }
+  :disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2.5px solid var(--color-action); outline-offset: 2px; border-radius: 6px; }
+  table { font-variant-numeric: tabular-nums; }
+}
+
+@utility num { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+.maplibregl-map { font: inherit; }
+.maplibregl-ctrl-group { border-radius: 10px; overflow: hidden; }
+.maplibregl-popup-content { border-radius: 10px; padding: 10px 12px; box-shadow: var(--shadow-float); color: var(--color-navy); }
+.maplibregl-ctrl-attrib { font-size: 11px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.map-place { visibility: hidden; }
+.show-places .map-place { visibility: visible; }

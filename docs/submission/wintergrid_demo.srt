@@ -1,0 +1,75 @@
+1
+00:00:00,021 --> 00:00:07,024
+When a cold wave hits, help often goes to whoever asks first. WinterGrid plans relief before the cold arrives.
+
+2
+00:00:07,024 --> 00:00:14,027
+The command centre for Prayagraj, India. Weather and roads are real. Stock, shelters and demand are synthetic.
+
+3
+00:00:14,027 --> 00:00:20,818
+The digital twin shows which of the 30 demonstration zones are most at risk, and explains why.
+
+4
+00:00:20,818 --> 00:00:27,592
+One click shows where blankets will be missing nearby in the next 72 hours.
+
+5
+00:00:27,592 --> 00:00:37,596
+What if it gets 6 °C colder for five days? The forecast models calculate the new need.
+
+6
+00:00:37,596 --> 00:00:44,608
+In that cold wave there is not enough for everyone. This stored plan meets 66% of the need, and at least 64% in every zone.
+
+7
+00:00:44,608 --> 00:00:52,620
+First come, first served leaves a zone with nothing. Proportional sharing is about as fair, and WinterGrid shows that openly.
+
+8
+00:00:52,620 --> 00:00:58,623
+Left: what nearby stock can reach. Right: what the plan reaches.
+
+9
+00:00:58,623 --> 00:01:03,908
+This is the plan for today’s need. A person always decides.
+
+10
+00:01:03,908 --> 00:01:11,401
+Only after approval is the stock reserved.
+
+11
+00:01:11,401 --> 00:01:19,166
+Volunteers get routes on real roads. Travel times are estimates, not live traffic.
+
+12
+00:01:19,166 --> 00:01:23,794
+Two teams ask for 70 and 50 of the same 100 blankets at the same moment.
+
+13
+00:01:23,794 --> 00:01:31,334
+One request succeeds, the other is refused. Nothing is promised twice.
+
+14
+00:01:31,334 --> 00:01:40,104
+Then the situation changes: a shelter needs 60 more blankets.
+
+15
+00:01:40,104 --> 00:01:49,648
+WinterGrid proposes a revised plan and leaves loads on the road alone. Again, a person approves. (Waiting time cut.)
+
+16
+00:01:49,648 --> 00:01:59,649
+The assistant answers from WinterGrid’s own data and shows its sources. Here it uses fixed rules, not a language model.
+
+17
+00:01:59,649 --> 00:02:07,651
+Built on AWS: DynamoDB transactions protect the stock, queues run the optimiser, and there are no servers to manage.
+
+18
+00:02:07,651 --> 00:02:15,654
+This is the live site on AWS, where 49 of 49 checks passed. The scenes before were recorded on a local copy of the same app.
+
+19
+00:02:15,654 --> 00:02:20,657
+WinterGrid. Because warmth shouldn’t be a matter of luck.

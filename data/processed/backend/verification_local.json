@@ -1,0 +1,252 @@
+{
+ "environment": "local: DynamoDB Local, local worker, development sign-in (not AWS)",
+ "started": "2026-12-19T18:07:48+00:00",
+ "data_status": "synthetic demonstration data",
+ "checks": {
+  "health answers": true,
+  "the datastore is ready": true,
+  "no token is refused (401)": true,
+  "a wrong token is refused (401)": true,
+  "a token with a changed signature is refused (401)": true,
+  "coordinator signs in with the role coordinator": true,
+  "centre_operator signs in with the role centre_operator": true,
+  "shelter_manager signs in with the role shelter_manager": true,
+  "volunteer_a signs in with the role volunteer": true,
+  "volunteer_b signs in with the role volunteer": true,
+  "centre_operator cannot create a plan (403)": true,
+  "shelter_manager cannot create a plan (403)": true,
+  "volunteer_a cannot create a plan (403)": true,
+  "an operator sees only the free stock of another centre": true,
+  "an operator cannot open the deliveries of another centre (403)": true,
+  "a shelter manager cannot see the requests of another shelter": true,
+  "a shelter manager cannot open the deliveries of another shelter (403)": true,
+  "exactly one request succeeds and the other is refused (409)": true,
+  "nothing is overbooked": true,
+  "20 repeats of the winning request return the same reservation": true,
+  "10 simultaneous cancellations release the stock once": true,
+  "the audit trail has one creation and one cancellation": true,
+  "reserved stock equals the confirmed reservations": true,
+  "reserved + available = 1,000 and nothing is negative": true,
+  "no server errors": true,
+  "the stock came back by itself": true,
+  "every page request stays below the 30 s limit of API Gateway": true,
+  "a cold wave raises the predicted shortage": true,
+  "submitting the job twice creates one job": true,
+  "a proposal reserves nothing": true,
+  "routes are stored and readable": true,
+  "approval succeeds": true,
+  "approval reserves exactly the planned items": true,
+  "two volunteers claim one delivery and one gets it": true,
+  "the volunteer does not see the pickup code": true,
+  "delivery before pickup is refused (409)": true,
+  "a changed need creates a proposal without approval": true,
+  "the load on the road stays untouched": true,
+  "the coordinator approves the revision": true,
+  "a delivery confirmed twice counts once": true,
+  "every unit is accounted for": true,
+  "the audit trail ends with the delivery": true,
+  "the assistant answers and names its mode": true
+ },
+ "steps": [
+  {
+   "step": "1. Reachability and access control"
+  },
+  {
+   "step": "2. Two teams ask for 70 and 50 of 100 blankets at the same moment (temporary stock LAB-63077053777e)"
+  },
+  {
+   "step": "3. 200 requests of random size, 20 at a time, for 1,000 blankets; every fourth is sent twice"
+  },
+  {
+   "step": "4. A reservation that nobody uses expires after one minute"
+  },
+  {
+   "step": "5. Response times from this computer, one request at a time, 15 each"
+  },
+  {
+   "step": "6. Relief operation from need to delivery"
+  }
+ ],
+ "first_request_ms": 1,
+ "claim": {
+  "statuses": {
+   "70": 409,
+   "50": 201
+  },
+  "won": [
+   50
+  ],
+  "available": 50,
+  "reserved": 50,
+  "audit": [
+   "cancelled",
+   "reserved"
+  ]
+ },
+ "stress": {
+  "requests": 250,
+  "parallel": 20,
+  "status_codes": {
+   "200": 32,
+   "201": 99,
+   "409": 119
+  },
+  "reservations": 99,
+  "blankets_reserved": 1000,
+  "available_left": 0,
+  "seconds": 1.1,
+  "throttled_and_repeated": 0,
+  "latency_ms_including_repeats": {
+   "p50": 69,
+   "p95": 203,
+   "max": 330
+  }
+ },
+ "expiry_seconds": 65,
+ "latency": {
+  "/auth/me": {
+   "first_ms": 2,
+   "p50_ms": 2,
+   "max_ms": 2
+  },
+  "/zones": {
+   "first_ms": 1964,
+   "p50_ms": 1,
+   "max_ms": 1964
+  },
+  "/vulnerability/map": {
+   "first_ms": 15,
+   "p50_ms": 1,
+   "max_ms": 15
+  },
+  "/forecasts?horizon=72": {
+   "first_ms": 62,
+   "p50_ms": 2,
+   "max_ms": 62
+  },
+  "/shortages": {
+   "first_ms": 113,
+   "p50_ms": 60,
+   "max_ms": 113
+  },
+  "/overview": {
+   "first_ms": 61,
+   "p50_ms": 59,
+   "max_ms": 61
+  },
+  "/plans": {
+   "first_ms": 2,
+   "p50_ms": 2,
+   "max_ms": 2
+  },
+  "/copilot/briefing": {
+   "first_ms": 346,
+   "p50_ms": 1,
+   "max_ms": 346
+  }
+ },
+ "plan": {
+  "plan_id": "PLN-17f512f4ab324096",
+  "job_seconds": 68.38,
+  "wait_seconds": 69,
+  "summary": {
+   "total_need": 41590,
+   "coverage": 1,
+   "mean_zone_coverage": 1,
+   "unmet_by_resource": {
+    "food_packages": 0,
+    "blankets": 0,
+    "warm_clothing": 0
+   },
+   "vulnerability_weighted_unmet": 0,
+   "assignments": 392,
+   "total_delivered": 41590,
+   "total_unmet": 0,
+   "min_zone_coverage": 1,
+   "beds_needed": 1783,
+   "coverage_disparity": 0,
+   "volunteers_used": 32,
+   "allocated_by_resource": {
+    "food_packages": 20180,
+    "blankets": 12677,
+    "warm_clothing": 8733
+   },
+   "routes": 54,
+   "runtime_seconds": 12.72,
+   "road_km": 3066.9,
+   "verified_feasible": true,
+   "critical_zone_resource_pairs": 0,
+   "beds_placed": 1783,
+   "duty_hours": 220.946
+  },
+  "comparison": {
+   "optimised": {
+    "coverage": 1.0,
+    "min_zone_coverage": 1.0,
+    "critical_zone_resource_pairs": 0
+   },
+   "fcfs": {
+    "coverage": 1.0,
+    "min_zone_coverage": 1.0,
+    "critical_zone_resource_pairs": 0
+   },
+   "nearest_centre": {
+    "coverage": 0.6186,
+    "min_zone_coverage": 0.0,
+    "critical_zone_resource_pairs": 40
+   },
+   "proportional": {
+    "coverage": 1.0,
+    "min_zone_coverage": 1.0,
+    "critical_zone_resource_pairs": 0
+   },
+   "greedy_vulnerability": {
+    "coverage": 1.0,
+    "min_zone_coverage": 1.0,
+    "critical_zone_resource_pairs": 0
+   }
+  }
+ },
+ "approval_seconds": 0.4,
+ "reallocation": {
+  "seconds_after_change": 3,
+  "counts": {
+   "new": 2,
+   "cancelled": 2,
+   "modified": 0,
+   "unchanged": 389,
+   "completed_preserved": 0,
+   "in_transit_preserved": 1
+  },
+  "explanation": "SH01 now needs 13 blankets (was 64). 0 completed and 1 in-transit deliveries stay untouched. 389 open deliveries are unchanged, 0 change volunteer or time, 2 are cancelled and 2 are new. Unmet need 0 \u2192 0 items; planned distance 3067 \u2192 3066 km. Nothing changes until a coordinator approves."
+ },
+ "final_inventory": {
+  "available": 16939,
+  "reserved": 41460,
+  "in_transit": 0,
+  "delivered": 79,
+  "unavailable": 0,
+  "written_off": 0,
+  "received_total": 58478
+ },
+ "audit": [
+  "claimed (volunteer)",
+  "pickup_confirmed (volunteer)",
+  "in_transit (volunteer)",
+  "delivered (shelter_manager)"
+ ],
+ "copilot": {
+  "mode": "rules",
+  "model": null,
+  "tools": [
+   {
+    "name": "get_shortages",
+    "label": "Shortages",
+    "status": "ok",
+    "ms": 81,
+    "error": null
+   }
+  ]
+ },
+ "passed": true
+}

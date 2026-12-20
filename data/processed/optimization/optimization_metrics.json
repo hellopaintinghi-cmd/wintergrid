@@ -1,0 +1,1000 @@
+{
+  "version": "opt-1.0.0",
+  "scenarios": {
+    "normal_winter": {
+      "label": "Normal winter: baseline simulated demand",
+      "critical_pairs_before_part3_view": 20,
+      "critical_blanket_zones_before_part3_view": [
+        "Z05",
+        "Z06",
+        "Z10",
+        "Z11",
+        "Z12",
+        "Z18",
+        "Z24"
+      ],
+      "balanced_vs_baselines_pct": {
+        "fcfs": {
+          "total_delivered": 0.0,
+          "total_unmet": null,
+          "coverage": 0.0,
+          "min_zone_coverage": 0.0,
+          "mean_zone_coverage": 0.0,
+          "coverage_disparity": null,
+          "critical_zone_resource_pairs": null,
+          "vulnerability_weighted_unmet": null,
+          "road_km": -4.1,
+          "duty_hours": -1.2,
+          "volunteers_used": 23.1
+        },
+        "nearest_centre": {
+          "total_delivered": 61.7,
+          "total_unmet": -100.0,
+          "coverage": 61.7,
+          "min_zone_coverage": null,
+          "mean_zone_coverage": 76.1,
+          "coverage_disparity": -100.0,
+          "critical_zone_resource_pairs": -100.0,
+          "vulnerability_weighted_unmet": -100.0,
+          "road_km": 450.6,
+          "duty_hours": 186.4,
+          "volunteers_used": 52.4
+        },
+        "proportional": {
+          "total_delivered": 0.0,
+          "total_unmet": null,
+          "coverage": 0.0,
+          "min_zone_coverage": 0.0,
+          "mean_zone_coverage": 0.0,
+          "coverage_disparity": null,
+          "critical_zone_resource_pairs": null,
+          "vulnerability_weighted_unmet": null,
+          "road_km": -2.9,
+          "duty_hours": 0.3,
+          "volunteers_used": 6.7
+        },
+        "greedy_vulnerability": {
+          "total_delivered": 0.0,
+          "total_unmet": null,
+          "coverage": 0.0,
+          "min_zone_coverage": 0.0,
+          "mean_zone_coverage": 0.0,
+          "coverage_disparity": null,
+          "critical_zone_resource_pairs": null,
+          "vulnerability_weighted_unmet": null,
+          "road_km": 1.3,
+          "duty_hours": 2.5,
+          "volunteers_used": 23.1
+        }
+      },
+      "stress_tests": {
+        "balanced": {
+          "realisations": {
+            "lower": {
+              "coverage": 1.0,
+              "min_zone_resource_coverage": 1.0,
+              "critical_pairs": 0
+            },
+            "expected": {
+              "coverage": 0.9997,
+              "min_zone_resource_coverage": 0.9906,
+              "critical_pairs": 0
+            },
+            "upper": {
+              "coverage": 0.5679,
+              "min_zone_resource_coverage": 0.5467,
+              "critical_pairs": 90
+            },
+            "surge_+25%": {
+              "coverage": 0.8001,
+              "min_zone_resource_coverage": 0.7925,
+              "critical_pairs": 0
+            },
+            "surge_+50%": {
+              "coverage": 0.6668,
+              "min_zone_resource_coverage": 0.6604,
+              "critical_pairs": 0
+            }
+          },
+          "simulated": {
+            "n": 500,
+            "coverage_mean": 0.8227,
+            "coverage_p10": 0.6384,
+            "critical_pairs_mean": 11.39
+          },
+          "note": "simulated demand realisations with assumed correlation, not calibrated probabilities"
+        },
+        "equity_first": {
+          "realisations": {
+            "lower": {
+              "coverage": 1.0,
+              "min_zone_resource_coverage": 1.0,
+              "critical_pairs": 0
+            },
+            "expected": {
+              "coverage": 0.9997,
+              "min_zone_resource_coverage": 0.9906,
+              "critical_pairs": 0
+            },
+            "upper": {
+              "coverage": 0.5679,
+              "min_zone_resource_coverage": 0.5467,
+              "critical_pairs": 90
+            },
+            "surge_+25%": {
+              "coverage": 0.8001,
+              "min_zone_resource_coverage": 0.7925,
+              "critical_pairs": 0
+            },
+            "surge_+50%": {
+              "coverage": 0.6668,
+              "min_zone_resource_coverage": 0.6604,
+              "critical_pairs": 0
+            }
+          },
+          "simulated": {
+            "n": 500,
+            "coverage_mean": 0.8227,
+            "coverage_p10": 0.6384,
+            "critical_pairs_mean": 11.39
+          },
+          "note": "simulated demand realisations with assumed correlation, not calibrated probabilities"
+        },
+        "proportional": {
+          "realisations": {
+            "lower": {
+              "coverage": 1.0,
+              "min_zone_resource_coverage": 1.0,
+              "critical_pairs": 0
+            },
+            "expected": {
+              "coverage": 0.9997,
+              "min_zone_resource_coverage": 0.9906,
+              "critical_pairs": 0
+            },
+            "upper": {
+              "coverage": 0.5679,
+              "min_zone_resource_coverage": 0.5467,
+              "critical_pairs": 90
+            },
+            "surge_+25%": {
+              "coverage": 0.8001,
+              "min_zone_resource_coverage": 0.7925,
+              "critical_pairs": 0
+            },
+            "surge_+50%": {
+              "coverage": 0.6668,
+              "min_zone_resource_coverage": 0.6604,
+              "critical_pairs": 0
+            }
+          },
+          "simulated": {
+            "n": 500,
+            "coverage_mean": 0.8227,
+            "coverage_p10": 0.6384,
+            "critical_pairs_mean": 11.39
+          },
+          "note": "simulated demand realisations with assumed correlation, not calibrated probabilities"
+        },
+        "fcfs": {
+          "realisations": {
+            "lower": {
+              "coverage": 1.0,
+              "min_zone_resource_coverage": 1.0,
+              "critical_pairs": 0
+            },
+            "expected": {
+              "coverage": 0.9997,
+              "min_zone_resource_coverage": 0.9906,
+              "critical_pairs": 0
+            },
+            "upper": {
+              "coverage": 0.5679,
+              "min_zone_resource_coverage": 0.5467,
+              "critical_pairs": 90
+            },
+            "surge_+25%": {
+              "coverage": 0.8001,
+              "min_zone_resource_coverage": 0.7925,
+              "critical_pairs": 0
+            },
+            "surge_+50%": {
+              "coverage": 0.6668,
+              "min_zone_resource_coverage": 0.6604,
+              "critical_pairs": 0
+            }
+          },
+          "simulated": {
+            "n": 500,
+            "coverage_mean": 0.8227,
+            "coverage_p10": 0.6384,
+            "critical_pairs_mean": 11.39
+          },
+          "note": "simulated demand realisations with assumed correlation, not calibrated probabilities"
+        }
+      },
+      "unmet_reasons_balanced": {},
+      "solver_stages_balanced": [
+        {
+          "stage": "min_zone_coverage",
+          "status": "optimal",
+          "objective": 1.95,
+          "bound": 1.95
+        },
+        {
+          "stage": "priority_coverage",
+          "status": "optimal",
+          "objective": 38237.4665,
+          "bound": 38237.4665
+        },
+        {
+          "stage": "transport_effort",
+          "status": "optimal",
+          "objective": 142107.5238,
+          "bound": 142107.1688
+        },
+        {
+          "stage": "lane_reassignment",
+          "status": "optimal",
+          "objective": 142107.5238,
+          "bound": null
+        }
+      ],
+      "warnings": [
+        "Z23: verified shelter requests for food_packages (576) exceed the expected forecast (570); the requests are used",
+        "44 volunteers are already assigned (delivery details unknown) and are left untouched"
+      ]
+    },
+    "conservative_demand": {
+      "label": "Normal winter planned on P90 demand",
+      "critical_pairs_before_part3_view": 20,
+      "critical_blanket_zones_before_part3_view": [
+        "Z05",
+        "Z06",
+        "Z10",
+        "Z11",
+        "Z12",
+        "Z18",
+        "Z24"
+      ],
+      "balanced_vs_baselines_pct": {
+        "fcfs": {
+          "total_delivered": 0.0,
+          "total_unmet": 0.0,
+          "coverage": 0.0,
+          "min_zone_coverage": null,
+          "mean_zone_coverage": 8.8,
+          "coverage_disparity": -77.5,
+          "critical_zone_resource_pairs": -100.0,
+          "vulnerability_weighted_unmet": -3.4,
+          "road_km": -4.4,
+          "duty_hours": -1.3,
+          "volunteers_used": 0.0
+        },
+        "nearest_centre": {
+          "total_delivered": 61.2,
+          "total_unmet": -54.4,
+          "coverage": 61.2,
+          "min_zone_coverage": null,
+          "mean_zone_coverage": 60.8,
+          "coverage_disparity": -77.5,
+          "critical_zone_resource_pairs": -100.0,
+          "vulnerability_weighted_unmet": -55.0,
+          "road_km": 571.5,
+          "duty_hours": 201.4,
+          "volunteers_used": 61.9
+        },
+        "proportional": {
+          "total_delivered": 0.1,
+          "total_unmet": -0.4,
+          "coverage": 0.1,
+          "min_zone_coverage": -13.0,
+          "mean_zone_coverage": -1.7,
+          "coverage_disparity": 3575.6,
+          "critical_zone_resource_pairs": null,
+          "vulnerability_weighted_unmet": -1.9,
+          "road_km": -11.0,
+          "duty_hours": -6.5,
+          "volunteers_used": -8.1
+        },
+        "greedy_vulnerability": {
+          "total_delivered": 0.0,
+          "total_unmet": 0.0,
+          "coverage": 0.0,
+          "min_zone_coverage": null,
+          "mean_zone_coverage": 10.1,
+          "coverage_disparity": -77.5,
+          "critical_zone_resource_pairs": -100.0,
+          "vulnerability_weighted_unmet": 4.5,
+          "road_km": -8.5,
+          "duty_hours": -3.0,
+          "volunteers_used": -2.9
+        }
+      },
+      "stress_tests": {
+        "balanced": {
+          "realisations": {
+            "lower": {
+              "coverage": 1.0,
+              "min_zone_resource_coverage": 1.0,
+              "critical_pairs": 0
+            },
+            "expected": {
+              "coverage": 1.0,
+              "min_zone_resource_coverage": 1.0,
+              "critical_pairs": 0
+            },
+            "upper": {
+              "coverage": 0.7588,
+              "min_zone_resource_coverage": 0.6452,
+              "critical_pairs": 0
+            },
+            "surge_+25%": {
+              "coverage": 0.9643,
+              "min_zone_resource_coverage": 0.9041,
+              "critical_pairs": 0
+            },
+            "surge_+50%": {
+              "coverage": 0.8881,
+              "min_zone_resource_coverage": 0.7535,
+              "critical_pairs": 0
+            }
+          },
+          "simulated": {
+            "n": 500,
+            "coverage_mean": 0.9199,
+            "coverage_p10": 0.8042,
+            "critical_pairs_mean": 3.284
+          },
+          "note": "simulated demand realisations with assumed correlation, not calibrated probabilities"
+        },
+        "equity_first": {
+          "realisations": {
+            "lower": {
+              "coverage": 1.0,
+              "min_zone_resource_coverage": 1.0,
+              "critical_pairs": 0
+            },
+            "expected": {
+              "coverage": 1.0,
+              "min_zone_resource_coverage": 1.0,
+              "critical_pairs": 0
+            },
+            "upper": {
+              "coverage": 0.7587,
+              "min_zone_resource_coverage": 0.722,
+              "critical_pairs": 0
+            },
+            "surge_+25%": {
+              "coverage": 1.0,
+              "min_zone_resource_coverage": 1.0,
+              "critical_pairs": 0
+            },
+            "surge_+50%": {
+              "coverage": 0.8908,
+              "min_zone_resource_coverage": 0.8436,
+              "critical_pairs": 0
+            }
+          },
+          "simulated": {
+            "n": 500,
+            "coverage_mean": 0.9271,
+            "coverage_p10": 0.8128,
+            "critical_pairs_mean": 1.814
+          },
+          "note": "simulated demand realisations with assumed correlation, not calibrated probabilities"
+        },
+        "proportional": {
+          "realisations": {
+            "lower": {
+              "coverage": 1.0,
+              "min_zone_resource_coverage": 1.0,
+              "critical_pairs": 0
+            },
+            "expected": {
+              "coverage": 1.0,
+              "min_zone_resource_coverage": 1.0,
+              "critical_pairs": 0
+            },
+            "upper": {
+              "coverage": 0.7578,
+              "min_zone_resource_coverage": 0.7137,
+              "critical_pairs": 0
+            },
+            "surge_+25%": {
+              "coverage": 1.0,
+              "min_zone_resource_coverage": 1.0,
+              "critical_pairs": 0
+            },
+            "surge_+50%": {
+              "coverage": 0.8897,
+              "min_zone_resource_coverage": 0.8434,
+              "critical_pairs": 0
+            }
+          },
+          "simulated": {
+            "n": 500,
+            "coverage_mean": 0.9268,
+            "coverage_p10": 0.8119,
+            "critical_pairs_mean": 1.872
+          },
+          "note": "simulated demand realisations with assumed correlation, not calibrated probabilities"
+        },
+        "fcfs": {
+          "realisations": {
+            "lower": {
+              "coverage": 0.7961,
+              "min_zone_resource_coverage": 0.0,
+              "critical_pairs": 27
+            },
+            "expected": {
+              "coverage": 0.7823,
+              "min_zone_resource_coverage": 0.0,
+              "critical_pairs": 28
+            },
+            "upper": {
+              "coverage": 0.7586,
+              "min_zone_resource_coverage": 0.0,
+              "critical_pairs": 28
+            },
+            "surge_+25%": {
+              "coverage": 0.7801,
+              "min_zone_resource_coverage": 0.0,
+              "critical_pairs": 28
+            },
+            "surge_+50%": {
+              "coverage": 0.7739,
+              "min_zone_resource_coverage": 0.0,
+              "critical_pairs": 28
+            }
+          },
+          "simulated": {
+            "n": 500,
+            "coverage_mean": 0.7662,
+            "coverage_p10": 0.7265,
+            "critical_pairs_mean": 27.618
+          },
+          "note": "simulated demand realisations with assumed correlation, not calibrated probabilities"
+        }
+      },
+      "unmet_reasons_balanced": {
+        "city-wide available blankets are fully used (16110 after the emergency reserve)": 6137,
+        "city-wide available food packages are fully used (27954 after the emergency reserve)": 7796,
+        "city-wide available warm clothing items are fully used (11506 after the emergency reserve)": 3741
+      },
+      "solver_stages_balanced": [
+        {
+          "stage": "min_zone_coverage",
+          "status": "optimal",
+          "objective": 1.95,
+          "bound": 1.95
+        },
+        {
+          "stage": "priority_coverage",
+          "status": "feasible_limit_reached",
+          "objective": 55579.632,
+          "bound": 55579.8313
+        },
+        {
+          "stage": "transport_effort",
+          "status": "feasible_limit_reached",
+          "objective": 356668.1894,
+          "bound": 209530.1631
+        },
+        {
+          "stage": "lane_reassignment",
+          "status": "optimal",
+          "objective": 209665.482,
+          "bound": null
+        }
+      ],
+      "warnings": [
+        "conservative mode sums per-day P90 forecasts: deliberately pessimistic, not a joint P90 or a guaranteed bound",
+        "44 volunteers are already assigned (delivery details unknown) and are left untouched"
+      ]
+    },
+    "severe_cold_wave": {
+      "label": "HYPOTHETICAL -6 C severe cold wave",
+      "critical_pairs_before_part3_view": 42,
+      "critical_blanket_zones_before_part3_view": [
+        "Z05",
+        "Z06",
+        "Z10",
+        "Z11",
+        "Z12",
+        "Z13",
+        "Z15",
+        "Z16",
+        "Z17",
+        "Z18",
+        "Z23",
+        "Z24",
+        "Z30"
+      ],
+      "balanced_vs_baselines_pct": {
+        "fcfs": {
+          "total_delivered": -0.0,
+          "total_unmet": 0.0,
+          "coverage": -0.0,
+          "min_zone_coverage": null,
+          "mean_zone_coverage": 14.2,
+          "coverage_disparity": -92.5,
+          "critical_zone_resource_pairs": -100.0,
+          "vulnerability_weighted_unmet": -1.3,
+          "road_km": -1.4,
+          "duty_hours": 0.5,
+          "volunteers_used": 2.7
+        },
+        "nearest_centre": {
+          "total_delivered": 50.9,
+          "total_unmet": -39.9,
+          "coverage": 50.9,
+          "min_zone_coverage": null,
+          "mean_zone_coverage": 52.7,
+          "coverage_disparity": -92.5,
+          "critical_zone_resource_pairs": -100.0,
+          "vulnerability_weighted_unmet": -40.2,
+          "road_km": 532.0,
+          "duty_hours": 182.0,
+          "volunteers_used": 81.0
+        },
+        "proportional": {
+          "total_delivered": 0.1,
+          "total_unmet": -0.3,
+          "coverage": 0.1,
+          "min_zone_coverage": -0.9,
+          "mean_zone_coverage": 0.8,
+          "coverage_disparity": 1302.4,
+          "critical_zone_resource_pairs": null,
+          "vulnerability_weighted_unmet": -0.4,
+          "road_km": -3.7,
+          "duty_hours": -1.7,
+          "volunteers_used": 8.6
+        },
+        "greedy_vulnerability": {
+          "total_delivered": -0.0,
+          "total_unmet": 0.0,
+          "coverage": -0.0,
+          "min_zone_coverage": null,
+          "mean_zone_coverage": 16.2,
+          "coverage_disparity": -92.5,
+          "critical_zone_resource_pairs": -100.0,
+          "vulnerability_weighted_unmet": 4.9,
+          "road_km": -8.7,
+          "duty_hours": -3.8,
+          "volunteers_used": 11.8
+        }
+      },
+      "stress_tests": {
+        "balanced": {
+          "realisations": {
+            "lower": {
+              "coverage": 1.0,
+              "min_zone_resource_coverage": 1.0,
+              "critical_pairs": 0
+            },
+            "expected": {
+              "coverage": 0.6627,
+              "min_zone_resource_coverage": 0.642,
+              "critical_pairs": 0
+            },
+            "upper": {
+              "coverage": 0.3099,
+              "min_zone_resource_coverage": 0.2982,
+              "critical_pairs": 90
+            },
+            "surge_+25%": {
+              "coverage": 0.5301,
+              "min_zone_resource_coverage": 0.5136,
+              "critical_pairs": 86
+            },
+            "surge_+50%": {
+              "coverage": 0.4418,
+              "min_zone_resource_coverage": 0.428,
+              "critical_pairs": 90
+            }
+          },
+          "simulated": {
+            "n": 500,
+            "coverage_mean": 0.5777,
+            "coverage_p10": 0.363,
+            "critical_pairs_mean": 40.556
+          },
+          "note": "simulated demand realisations with assumed correlation, not calibrated probabilities"
+        },
+        "equity_first": {
+          "realisations": {
+            "lower": {
+              "coverage": 1.0,
+              "min_zone_resource_coverage": 1.0,
+              "critical_pairs": 0
+            },
+            "expected": {
+              "coverage": 0.6612,
+              "min_zone_resource_coverage": 0.6375,
+              "critical_pairs": 0
+            },
+            "upper": {
+              "coverage": 0.3092,
+              "min_zone_resource_coverage": 0.2968,
+              "critical_pairs": 90
+            },
+            "surge_+25%": {
+              "coverage": 0.529,
+              "min_zone_resource_coverage": 0.51,
+              "critical_pairs": 90
+            },
+            "surge_+50%": {
+              "coverage": 0.4408,
+              "min_zone_resource_coverage": 0.425,
+              "critical_pairs": 90
+            }
+          },
+          "simulated": {
+            "n": 500,
+            "coverage_mean": 0.5773,
+            "coverage_p10": 0.3618,
+            "critical_pairs_mean": 40.862
+          },
+          "note": "simulated demand realisations with assumed correlation, not calibrated probabilities"
+        },
+        "proportional": {
+          "realisations": {
+            "lower": {
+              "coverage": 1.0,
+              "min_zone_resource_coverage": 1.0,
+              "critical_pairs": 0
+            },
+            "expected": {
+              "coverage": 0.6618,
+              "min_zone_resource_coverage": 0.6339,
+              "critical_pairs": 0
+            },
+            "upper": {
+              "coverage": 0.3094,
+              "min_zone_resource_coverage": 0.2933,
+              "critical_pairs": 90
+            },
+            "surge_+25%": {
+              "coverage": 0.5294,
+              "min_zone_resource_coverage": 0.5071,
+              "critical_pairs": 90
+            },
+            "surge_+50%": {
+              "coverage": 0.4412,
+              "min_zone_resource_coverage": 0.4226,
+              "critical_pairs": 90
+            }
+          },
+          "simulated": {
+            "n": 500,
+            "coverage_mean": 0.5777,
+            "coverage_p10": 0.3621,
+            "critical_pairs_mean": 40.928
+          },
+          "note": "simulated demand realisations with assumed correlation, not calibrated probabilities"
+        },
+        "fcfs": {
+          "realisations": {
+            "lower": {
+              "coverage": 0.7528,
+              "min_zone_resource_coverage": 0.0,
+              "critical_pairs": 32
+            },
+            "expected": {
+              "coverage": 0.6626,
+              "min_zone_resource_coverage": 0.0,
+              "critical_pairs": 39
+            },
+            "upper": {
+              "coverage": 0.3099,
+              "min_zone_resource_coverage": 0.0,
+              "critical_pairs": 90
+            },
+            "surge_+25%": {
+              "coverage": 0.5301,
+              "min_zone_resource_coverage": 0.0,
+              "critical_pairs": 39
+            },
+            "surge_+50%": {
+              "coverage": 0.4418,
+              "min_zone_resource_coverage": 0.0,
+              "critical_pairs": 43
+            }
+          },
+          "simulated": {
+            "n": 500,
+            "coverage_mean": 0.5106,
+            "coverage_p10": 0.3579,
+            "critical_pairs_mean": 47.806
+          },
+          "note": "simulated demand realisations with assumed correlation, not calibrated probabilities"
+        }
+      },
+      "unmet_reasons_balanced": {
+        "city-wide available blankets are fully used (16110 after the emergency reserve)": 8920,
+        "city-wide available food packages are fully used (27954 after the emergency reserve)": 13138,
+        "city-wide available warm clothing items are fully used (11506 after the emergency reserve)": 6224
+      },
+      "solver_stages_balanced": [
+        {
+          "stage": "min_zone_coverage",
+          "status": "feasible_limit_reached",
+          "objective": 1.9404,
+          "bound": 1.9422
+        },
+        {
+          "stage": "priority_coverage",
+          "status": "feasible_limit_reached",
+          "objective": 56868.7363,
+          "bound": 57217.6613
+        },
+        {
+          "stage": "transport_effort",
+          "status": "feasible_limit_reached",
+          "objective": 292048.3648,
+          "bound": 201288.6981
+        },
+        {
+          "stage": "lane_reassignment",
+          "status": "optimal",
+          "objective": 209544.6907,
+          "bound": null
+        }
+      ],
+      "warnings": [
+        "44 volunteers are already assigned (delivery details unknown) and are left untouched"
+      ]
+    },
+    "supply_shortage": {
+      "label": "HYPOTHETICAL 30% less stock",
+      "critical_pairs_before_part3_view": 28,
+      "critical_blanket_zones_before_part3_view": [
+        "Z05",
+        "Z06",
+        "Z10",
+        "Z11",
+        "Z12",
+        "Z17",
+        "Z18",
+        "Z24"
+      ],
+      "balanced_vs_baselines_pct": {
+        "fcfs": {
+          "total_delivered": 0.0,
+          "total_unmet": 0.0,
+          "coverage": 0.0,
+          "min_zone_coverage": 562.6,
+          "mean_zone_coverage": -3.9,
+          "coverage_disparity": -82.0,
+          "critical_zone_resource_pairs": -100.0,
+          "vulnerability_weighted_unmet": -7.7,
+          "road_km": -14.5,
+          "duty_hours": -8.7,
+          "volunteers_used": 6.7
+        },
+        "nearest_centre": {
+          "total_delivered": 79.7,
+          "total_unmet": -86.5,
+          "coverage": 79.7,
+          "min_zone_coverage": null,
+          "mean_zone_coverage": 83.2,
+          "coverage_disparity": -84.3,
+          "critical_zone_resource_pairs": -100.0,
+          "vulnerability_weighted_unmet": -86.3,
+          "road_km": 611.2,
+          "duty_hours": 236.2,
+          "volunteers_used": 68.4
+        },
+        "proportional": {
+          "total_delivered": 0.2,
+          "total_unmet": -2.7,
+          "coverage": 0.2,
+          "min_zone_coverage": -7.9,
+          "mean_zone_coverage": -0.6,
+          "coverage_disparity": 1641.4,
+          "critical_zone_resource_pairs": null,
+          "vulnerability_weighted_unmet": -4.9,
+          "road_km": -3.6,
+          "duty_hours": -1.1,
+          "volunteers_used": 6.7
+        },
+        "greedy_vulnerability": {
+          "total_delivered": 0.0,
+          "total_unmet": 0.0,
+          "coverage": 0.0,
+          "min_zone_coverage": null,
+          "mean_zone_coverage": 4.9,
+          "coverage_disparity": -84.3,
+          "critical_zone_resource_pairs": -100.0,
+          "vulnerability_weighted_unmet": 4.6,
+          "road_km": -11.3,
+          "duty_hours": -6.1,
+          "volunteers_used": 3.2
+        }
+      },
+      "stress_tests": {
+        "balanced": {
+          "realisations": {
+            "lower": {
+              "coverage": 1.0,
+              "min_zone_resource_coverage": 1.0,
+              "critical_pairs": 0
+            },
+            "expected": {
+              "coverage": 0.935,
+              "min_zone_resource_coverage": 0.8255,
+              "critical_pairs": 0
+            },
+            "upper": {
+              "coverage": 0.531,
+              "min_zone_resource_coverage": 0.4556,
+              "critical_pairs": 90
+            },
+            "surge_+25%": {
+              "coverage": 0.7482,
+              "min_zone_resource_coverage": 0.6604,
+              "critical_pairs": 0
+            },
+            "surge_+50%": {
+              "coverage": 0.6235,
+              "min_zone_resource_coverage": 0.5504,
+              "critical_pairs": 48
+            }
+          },
+          "simulated": {
+            "n": 500,
+            "coverage_mean": 0.7915,
+            "coverage_p10": 0.6008,
+            "critical_pairs_mean": 16.644
+          },
+          "note": "simulated demand realisations with assumed correlation, not calibrated probabilities"
+        },
+        "equity_first": {
+          "realisations": {
+            "lower": {
+              "coverage": 1.0,
+              "min_zone_resource_coverage": 1.0,
+              "critical_pairs": 0
+            },
+            "expected": {
+              "coverage": 0.9345,
+              "min_zone_resource_coverage": 0.8806,
+              "critical_pairs": 0
+            },
+            "upper": {
+              "coverage": 0.5306,
+              "min_zone_resource_coverage": 0.486,
+              "critical_pairs": 90
+            },
+            "surge_+25%": {
+              "coverage": 0.7476,
+              "min_zone_resource_coverage": 0.7045,
+              "critical_pairs": 0
+            },
+            "surge_+50%": {
+              "coverage": 0.623,
+              "min_zone_resource_coverage": 0.587,
+              "critical_pairs": 29
+            }
+          },
+          "simulated": {
+            "n": 500,
+            "coverage_mean": 0.7926,
+            "coverage_p10": 0.5989,
+            "critical_pairs_mean": 15.758
+          },
+          "note": "simulated demand realisations with assumed correlation, not calibrated probabilities"
+        },
+        "proportional": {
+          "realisations": {
+            "lower": {
+              "coverage": 1.0,
+              "min_zone_resource_coverage": 1.0,
+              "critical_pairs": 0
+            },
+            "expected": {
+              "coverage": 0.9334,
+              "min_zone_resource_coverage": 0.8799,
+              "critical_pairs": 0
+            },
+            "upper": {
+              "coverage": 0.53,
+              "min_zone_resource_coverage": 0.486,
+              "critical_pairs": 90
+            },
+            "surge_+25%": {
+              "coverage": 0.7467,
+              "min_zone_resource_coverage": 0.7039,
+              "critical_pairs": 0
+            },
+            "surge_+50%": {
+              "coverage": 0.6223,
+              "min_zone_resource_coverage": 0.5866,
+              "critical_pairs": 30
+            }
+          },
+          "simulated": {
+            "n": 500,
+            "coverage_mean": 0.7921,
+            "coverage_p10": 0.5982,
+            "critical_pairs_mean": 15.91
+          },
+          "note": "simulated demand realisations with assumed correlation, not calibrated probabilities"
+        },
+        "fcfs": {
+          "realisations": {
+            "lower": {
+              "coverage": 0.952,
+              "min_zone_resource_coverage": 0.0,
+              "critical_pairs": 3
+            },
+            "expected": {
+              "coverage": 0.9348,
+              "min_zone_resource_coverage": 0.0,
+              "critical_pairs": 4
+            },
+            "upper": {
+              "coverage": 0.531,
+              "min_zone_resource_coverage": 0.0,
+              "critical_pairs": 90
+            },
+            "surge_+25%": {
+              "coverage": 0.7482,
+              "min_zone_resource_coverage": 0.0,
+              "critical_pairs": 5
+            },
+            "surge_+50%": {
+              "coverage": 0.6235,
+              "min_zone_resource_coverage": 0.0,
+              "critical_pairs": 5
+            }
+          },
+          "simulated": {
+            "n": 500,
+            "coverage_mean": 0.7727,
+            "coverage_p10": 0.5961,
+            "critical_pairs_mean": 15.082
+          },
+          "note": "simulated demand realisations with assumed correlation, not calibrated probabilities"
+        }
+      },
+      "unmet_reasons_balanced": {
+        "city-wide available blankets are fully used (11276 after the emergency reserve)": 1401,
+        "city-wide available food packages are fully used (19565 after the emergency reserve)": 615,
+        "city-wide available warm clothing items are fully used (8051 after the emergency reserve)": 682
+      },
+      "solver_stages_balanced": [
+        {
+          "stage": "min_zone_coverage",
+          "status": "optimal",
+          "objective": 1.95,
+          "bound": 1.95
+        },
+        {
+          "stage": "priority_coverage",
+          "status": "optimal",
+          "objective": 36857.8815,
+          "bound": 36857.8815
+        },
+        {
+          "stage": "transport_effort",
+          "status": "optimal",
+          "objective": 146757.6759,
+          "bound": 146738.5084
+        },
+        {
+          "stage": "lane_reassignment",
+          "status": "optimal",
+          "objective": 146757.6759,
+          "bound": null
+        }
+      ],
+      "warnings": [
+        "Z23: verified shelter requests for food_packages (576) exceed the expected forecast (570); the requests are used",
+        "44 volunteers are already assigned (delivery details unknown) and are left untouched"
+      ]
+    }
+  },
+  "main_plan_id": "PLAN-090106d6a71b"
+}

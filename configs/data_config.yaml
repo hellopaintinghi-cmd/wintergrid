@@ -1,0 +1,119 @@
+# WinterGrid — Part 1 data configuration
+# All paths are relative to the project root.
+
+project:
+  name: WinterGrid
+  random_seed: 42
+
+city:
+  name: Prayagraj
+  state: Uttar Pradesh
+  country: India
+  timezone: Asia/Kolkata
+  # Approximate city centre (Civil Lines / Sangam area); used for the weather query.
+  latitude: 25.4358
+  longitude: 81.8463
+  # Bounding box of the demonstration area (urban Prayagraj incl. Naini & Jhunsi fringes).
+  bbox:
+    south: 25.380
+    west: 81.780
+    north: 25.500
+    east: 81.940
+  # ESTIMATED total population of the demo area. Order of magnitude follows the Census of
+  # India 2011 urban agglomeration (~1.2 million). This is NOT official ward-level data.
+  population_estimate: 1200000
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  synthetic: data/synthetic
+  cache: data/cache
+
+weather:
+  provider: open-meteo-archive
+  base_url: https://archive-api.open-meteo.com/v1/archive
+  # Fetched continuously so rolling windows/lag features have warm-up history.
+  start_date: "2019-01-01"
+  end_date: "2026-03-31"
+  daily_variables:
+    - temperature_2m_max
+    - temperature_2m_min
+    - temperature_2m_mean
+    - apparent_temperature_max
+    - apparent_temperature_min
+    - apparent_temperature_mean
+    - relative_humidity_2m_mean
+    - wind_speed_10m_max
+    - wind_speed_10m_mean
+    - precipitation_sum
+    - cloud_cover_mean
+  # Winter season months used for the master dataset (Nov–Feb).
+  winter_months: [11, 12, 1, 2]
+  # A "cold day" for the consecutive-cold-days feature: daily minimum below this (°C).
+  cold_day_tmin_threshold_c: 10.0
+
+osm:
+  endpoints:
+    - https://overpass-api.de/api/interpreter
+    - https://maps.mail.ru/osm/tools/overpass/api/interpreter
+    - https://overpass.private.coffee/api/interpreter
+  timeout_s: 120
+  road_strips: 5
+  road_classes: [motorway, trunk, primary, secondary, tertiary, unclassified, residential,
+                 motorway_link, trunk_link, primary_link, secondary_link, tertiary_link, living_street]
+  place_types: [suburb, neighbourhood, quarter, locality]
+
+http:
+  max_retries: 4
+  backoff_base_s: 5
+  user_agent: WinterGrid-data-pipeline/0.1 (hackathon research project)
+
+zones:
+  # Demonstration grid: rows x cols = number of zones (Prayagraj ward boundaries are not
+  # available in OpenStreetMap).
+  grid_rows: 5
+  grid_cols: 6
+  projected_crs: EPSG:32644   # UTM 44N, for metric areas / lengths
+  # Minimum population weight so river/floodplain cells are sparse but not empty.
+  min_population_weight: 0.08
+
+synthetic:
+  n_donation_centres: 12
+  n_shelters: 20
+  n_volunteers: 150
+  # Ratio ranges (uniform bounds before zone-level adjustments). Assumptions, not observations.
+  elderly_ratio: [0.07, 0.12]          # 60+ share
+  homeless_ratio: [0.002, 0.012]       # houseless share
+  low_income_ratio: [0.15, 0.45]       # household share
+  outdoor_worker_ratio: [0.08, 0.28]   # share of population
+  avg_household_size: 5.0
+  shelter_radius_km: 5.0
+  resource_radius_km: 5.0
+  # Injected data-quality issues in the raw synthetic demand file so cleaning is exercised.
+  quality_issues:
+    missing_rate: 0.004
+    duplicate_rate: 0.003
+    negative_rate: 0.001
+
+demand_model:
+  # Synthetic ground-truth generator (uses SAME-DAY weather; forecasting features never do).
+  comfort_apparent_temp_c: 18.0
+  # Expected units per person-at-risk per degree of cold (scaled further by item weights).
+  base_rate: 0.012
+  item_weights:
+    blankets: 1.00
+    food_packages: 1.60
+    warm_clothing: 0.70
+    shelter_beds: 0.35
+  weekend_multiplier: 1.08
+  persistence_bonus_per_cold_day: 0.04
+  rain_bonus_per_mm: 0.015
+  wind_bonus_per_kmh: 0.008
+  dispersion: 8.0              # negative-binomial shape (lower = noisier)
+
+splits:
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+  # Days at the start of each winter season dropped because 7-day demand lags are undefined.
+  drop_first_days_per_season: 7

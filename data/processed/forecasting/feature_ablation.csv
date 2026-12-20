@@ -1,0 +1,17 @@
+resource,feature_set,n_features,val_mae,test_mae,test_wape
+blankets,history,21,36.3317,36.8866,0.5132
+blankets,history + weather,47,22.5569,28.7454,0.4
+blankets,history + weather + demographics,61,21.3281,26.2522,0.3653
+blankets,history + weather + demographics + vulnerability,65,21.2302,26.3058,0.366
+food_packages,history,21,52.8416,58.8114,0.5177
+food_packages,history + weather,47,34.1535,46.8821,0.4127
+food_packages,history + weather + demographics,61,32.376,41.533,0.3656
+food_packages,history + weather + demographics + vulnerability,65,32.16,41.6488,0.3666
+warm_clothing,history,21,24.2593,26.1699,0.5271
+warm_clothing,history + weather,47,15.8837,20.115,0.4052
+warm_clothing,history + weather + demographics,61,15.1628,18.1899,0.3664
+warm_clothing,history + weather + demographics + vulnerability,65,15.0023,18.2008,0.3666
+shelter_beds,history,21,12.586,13.3367,0.5341
+shelter_beds,history + weather,47,8.1617,10.6939,0.4282
+shelter_beds,history + weather + demographics,61,7.6986,9.873,0.3954
+shelter_beds,history + weather + demographics + vulnerability,65,7.6937,9.8659,0.3951

@@ -1,0 +1,828 @@
+{
+  "baseline": {
+    "scenario_id": "baseline",
+    "label": "Baseline (no change)",
+    "explanation": "Baseline (no change): city-wide 72 h-ahead demand changes by blankets +0%, food packages +0%, warm clothing +0%, shelter beds +0%. Largest relative increase: blankets. Largest zone increase: Z01 blankets (+0 blankets). Zone-resource pairs changing shortage category over 72 h: 0; total central unmet demand over 72 h (all resources, mixed units) 6093 \u2192 6093. Supply changes affect shortages only, not need.",
+    "city_demand": {
+      "blankets|24h": {
+        "baseline": 4572.2,
+        "scenario": 4572.2,
+        "change_pct": 0.0
+      },
+      "blankets|48h": {
+        "baseline": 3816.4,
+        "scenario": 3816.4,
+        "change_pct": 0.0
+      },
+      "blankets|72h": {
+        "baseline": 4287.1,
+        "scenario": 4287.1,
+        "change_pct": 0.0
+      },
+      "food_packages|24h": {
+        "baseline": 7500.0,
+        "scenario": 7500.0,
+        "change_pct": 0.0
+      },
+      "food_packages|48h": {
+        "baseline": 5973.5,
+        "scenario": 5973.5,
+        "change_pct": 0.0
+      },
+      "food_packages|72h": {
+        "baseline": 6703.0,
+        "scenario": 6703.0,
+        "change_pct": 0.0
+      },
+      "shelter_beds|24h": {
+        "baseline": 1781.9,
+        "scenario": 1781.9,
+        "change_pct": 0.0
+      },
+      "shelter_beds|48h": {
+        "baseline": 1327.3,
+        "scenario": 1327.3,
+        "change_pct": 0.0
+      },
+      "shelter_beds|72h": {
+        "baseline": 1317.9,
+        "scenario": 1317.9,
+        "change_pct": 0.0
+      },
+      "warm_clothing|24h": {
+        "baseline": 3017.2,
+        "scenario": 3017.2,
+        "change_pct": 0.0
+      },
+      "warm_clothing|48h": {
+        "baseline": 2712.8,
+        "scenario": 2712.8,
+        "change_pct": 0.0
+      },
+      "warm_clothing|72h": {
+        "baseline": 3002.2,
+        "scenario": 3002.2,
+        "change_pct": 0.0
+      }
+    },
+    "largest_zone_increases_72h": [
+      {
+        "zone_id": "Z01",
+        "zone_name": "Z01 \u2013 grid R1C1 (demo grid)",
+        "resource": "blankets",
+        "unit": "blankets",
+        "point_baseline": 24.1,
+        "point_scenario": 24.1,
+        "change": 0.0
+      },
+      {
+        "zone_id": "Z02",
+        "zone_name": "Z02 \u2013 near Ashok Nagar (demo grid)",
+        "resource": "blankets",
+        "unit": "blankets",
+        "point_baseline": 24.81,
+        "point_scenario": 24.81,
+        "change": 0.0
+      },
+      {
+        "zone_id": "Z29",
+        "zone_name": "Z29 \u2013 near Mawaiya (demo grid)",
+        "resource": "warm_clothing",
+        "unit": "clothing items",
+        "point_baseline": 45.2,
+        "point_scenario": 45.2,
+        "change": 0.0
+      },
+      {
+        "zone_id": "Z28",
+        "zone_name": "Z28 \u2013 near ADA Colony (demo grid)",
+        "resource": "warm_clothing",
+        "unit": "clothing items",
+        "point_baseline": 162.37,
+        "point_scenario": 162.37,
+        "change": 0.0
+      },
+      {
+        "zone_id": "Z27",
+        "zone_name": "Z27 \u2013 near Chaka (demo grid)",
+        "resource": "warm_clothing",
+        "unit": "clothing items",
+        "point_baseline": 156.95,
+        "point_scenario": 156.95,
+        "change": 0.0
+      }
+    ],
+    "shortage_category_changes_72h": 0,
+    "unmet_central_72h_baseline": 6092.8,
+    "unmet_central_72h_scenario": 6092.8,
+    "population_adjustment": 1.0
+  },
+  "cold_minus_2": {
+    "scenario_id": "cold_minus_2",
+    "label": "HYPOTHETICAL -2 \u00b0C",
+    "explanation": "HYPOTHETICAL -2 \u00b0C: city-wide 72 h-ahead demand changes by blankets +49%, food packages +44%, warm clothing +57%, shelter beds +55%. Largest relative increase: warm clothing. Largest zone increase: Z24 food packages (+263 food packages). Zone-resource pairs changing shortage category over 72 h: 63; total central unmet demand over 72 h (all resources, mixed units) 6093 \u2192 14252. Supply changes affect shortages only, not need.",
+    "city_demand": {
+      "blankets|24h": {
+        "baseline": 4572.2,
+        "scenario": 6507.1,
+        "change_pct": 42.32
+      },
+      "blankets|48h": {
+        "baseline": 3816.4,
+        "scenario": 5333.6,
+        "change_pct": 39.76
+      },
+      "blankets|72h": {
+        "baseline": 4287.1,
+        "scenario": 6367.8,
+        "change_pct": 48.53
+      },
+      "food_packages|24h": {
+        "baseline": 7500.0,
+        "scenario": 11668.3,
+        "change_pct": 55.58
+      },
+      "food_packages|48h": {
+        "baseline": 5973.5,
+        "scenario": 9205.1,
+        "change_pct": 54.1
+      },
+      "food_packages|72h": {
+        "baseline": 6703.0,
+        "scenario": 9674.4,
+        "change_pct": 44.33
+      },
+      "shelter_beds|24h": {
+        "baseline": 1781.9,
+        "scenario": 2449.7,
+        "change_pct": 37.48
+      },
+      "shelter_beds|48h": {
+        "baseline": 1327.3,
+        "scenario": 1821.9,
+        "change_pct": 37.26
+      },
+      "shelter_beds|72h": {
+        "baseline": 1317.9,
+        "scenario": 2037.4,
+        "change_pct": 54.59
+      },
+      "warm_clothing|24h": {
+        "baseline": 3017.2,
+        "scenario": 4487.0,
+        "change_pct": 48.71
+      },
+      "warm_clothing|48h": {
+        "baseline": 2712.8,
+        "scenario": 4168.3,
+        "change_pct": 53.65
+      },
+      "warm_clothing|72h": {
+        "baseline": 3002.2,
+        "scenario": 4723.7,
+        "change_pct": 57.34
+      }
+    },
+    "largest_zone_increases_72h": [
+      {
+        "zone_id": "Z24",
+        "zone_name": "Z24 \u2013 grid R4C6 (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 470.1,
+        "point_scenario": 732.82,
+        "change": 262.72
+      },
+      {
+        "zone_id": "Z24",
+        "zone_name": "Z24 \u2013 grid R4C6 (demo grid)",
+        "resource": "blankets",
+        "unit": "blankets",
+        "point_baseline": 326.53,
+        "point_scenario": 574.17,
+        "change": 247.64
+      },
+      {
+        "zone_id": "Z14",
+        "zone_name": "Z14 \u2013 near Roshan Bagh (demo grid)",
+        "resource": "blankets",
+        "unit": "blankets",
+        "point_baseline": 288.31,
+        "point_scenario": 520.87,
+        "change": 232.56
+      },
+      {
+        "zone_id": "Z15",
+        "zone_name": "Z15 \u2013 near Johnstonganj (demo grid)",
+        "resource": "blankets",
+        "unit": "blankets",
+        "point_baseline": 293.17,
+        "point_scenario": 525.32,
+        "change": 232.15
+      },
+      {
+        "zone_id": "Z28",
+        "zone_name": "Z28 \u2013 near ADA Colony (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 342.91,
+        "point_scenario": 560.83,
+        "change": 217.92
+      }
+    ],
+    "shortage_category_changes_72h": 63,
+    "unmet_central_72h_baseline": 6092.8,
+    "unmet_central_72h_scenario": 14251.7,
+    "population_adjustment": 1.0
+  },
+  "cold_minus_4": {
+    "scenario_id": "cold_minus_4",
+    "label": "HYPOTHETICAL -4 \u00b0C cold wave, 3 days",
+    "explanation": "HYPOTHETICAL -4 \u00b0C cold wave, 3 days: city-wide 72 h-ahead demand changes by blankets +76%, food packages +82%, warm clothing +86%, shelter beds +92%. Largest relative increase: shelter beds. Largest zone increase: Z10 food packages (+531 food packages). Zone-resource pairs changing shortage category over 72 h: 89; total central unmet demand over 72 h (all resources, mixed units) 6093 \u2192 25355. Supply changes affect shortages only, not need.",
+    "city_demand": {
+      "blankets|24h": {
+        "baseline": 4572.2,
+        "scenario": 8286.3,
+        "change_pct": 81.23
+      },
+      "blankets|48h": {
+        "baseline": 3816.4,
+        "scenario": 7503.8,
+        "change_pct": 96.62
+      },
+      "blankets|72h": {
+        "baseline": 4287.1,
+        "scenario": 7562.1,
+        "change_pct": 76.39
+      },
+      "food_packages|24h": {
+        "baseline": 7500.0,
+        "scenario": 13123.0,
+        "change_pct": 74.97
+      },
+      "food_packages|48h": {
+        "baseline": 5973.5,
+        "scenario": 12902.9,
+        "change_pct": 116.0
+      },
+      "food_packages|72h": {
+        "baseline": 6703.0,
+        "scenario": 12206.4,
+        "change_pct": 82.1
+      },
+      "shelter_beds|24h": {
+        "baseline": 1781.9,
+        "scenario": 3313.9,
+        "change_pct": 85.98
+      },
+      "shelter_beds|48h": {
+        "baseline": 1327.3,
+        "scenario": 2726.3,
+        "change_pct": 105.4
+      },
+      "shelter_beds|72h": {
+        "baseline": 1317.9,
+        "scenario": 2535.0,
+        "change_pct": 92.35
+      },
+      "warm_clothing|24h": {
+        "baseline": 3017.2,
+        "scenario": 5701.5,
+        "change_pct": 88.96
+      },
+      "warm_clothing|48h": {
+        "baseline": 2712.8,
+        "scenario": 5421.7,
+        "change_pct": 99.86
+      },
+      "warm_clothing|72h": {
+        "baseline": 3002.2,
+        "scenario": 5576.7,
+        "change_pct": 85.75
+      }
+    },
+    "largest_zone_increases_72h": [
+      {
+        "zone_id": "Z10",
+        "zone_name": "Z10 \u2013 near Chhota Baghara (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 321.65,
+        "point_scenario": 852.69,
+        "change": 531.04
+      },
+      {
+        "zone_id": "Z24",
+        "zone_name": "Z24 \u2013 grid R4C6 (demo grid)",
+        "resource": "blankets",
+        "unit": "blankets",
+        "point_baseline": 326.53,
+        "point_scenario": 771.74,
+        "change": 445.21
+      },
+      {
+        "zone_id": "Z27",
+        "zone_name": "Z27 \u2013 near Chaka (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 312.67,
+        "point_scenario": 742.5,
+        "change": 429.82
+      },
+      {
+        "zone_id": "Z15",
+        "zone_name": "Z15 \u2013 near Johnstonganj (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 508.45,
+        "point_scenario": 916.44,
+        "change": 407.99
+      },
+      {
+        "zone_id": "Z16",
+        "zone_name": "Z16 \u2013 near New Bairahana (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 357.63,
+        "point_scenario": 696.94,
+        "change": 339.31
+      }
+    ],
+    "shortage_category_changes_72h": 89,
+    "unmet_central_72h_baseline": 6092.8,
+    "unmet_central_72h_scenario": 25355.2,
+    "population_adjustment": 1.0
+  },
+  "cold_minus_6": {
+    "scenario_id": "cold_minus_6",
+    "label": "HYPOTHETICAL -6 \u00b0C severe cold wave, 5 days",
+    "explanation": "HYPOTHETICAL -6 \u00b0C severe cold wave, 5 days: city-wide 72 h-ahead demand changes by blankets +90%, food packages +99%, warm clothing +95%, shelter beds +114%. Largest relative increase: shelter beds. Largest zone increase: Z10 food packages (+645 food packages). Zone-resource pairs changing shortage category over 72 h: 89; total central unmet demand over 72 h (all resources, mixed units) 6093 \u2192 29870. Supply changes affect shortages only, not need.",
+    "city_demand": {
+      "blankets|24h": {
+        "baseline": 4572.2,
+        "scenario": 8963.3,
+        "change_pct": 96.04
+      },
+      "blankets|48h": {
+        "baseline": 3816.4,
+        "scenario": 7932.3,
+        "change_pct": 107.85
+      },
+      "blankets|72h": {
+        "baseline": 4287.1,
+        "scenario": 8138.5,
+        "change_pct": 89.83
+      },
+      "food_packages|24h": {
+        "baseline": 7500.0,
+        "scenario": 15096.4,
+        "change_pct": 101.28
+      },
+      "food_packages|48h": {
+        "baseline": 5973.5,
+        "scenario": 12653.8,
+        "change_pct": 111.83
+      },
+      "food_packages|72h": {
+        "baseline": 6703.0,
+        "scenario": 13341.2,
+        "change_pct": 99.03
+      },
+      "shelter_beds|24h": {
+        "baseline": 1781.9,
+        "scenario": 3630.3,
+        "change_pct": 103.74
+      },
+      "shelter_beds|48h": {
+        "baseline": 1327.3,
+        "scenario": 3006.4,
+        "change_pct": 126.51
+      },
+      "shelter_beds|72h": {
+        "baseline": 1317.9,
+        "scenario": 2816.1,
+        "change_pct": 113.68
+      },
+      "warm_clothing|24h": {
+        "baseline": 3017.2,
+        "scenario": 5856.6,
+        "change_pct": 94.1
+      },
+      "warm_clothing|48h": {
+        "baseline": 2712.8,
+        "scenario": 6008.7,
+        "change_pct": 121.49
+      },
+      "warm_clothing|72h": {
+        "baseline": 3002.2,
+        "scenario": 5865.9,
+        "change_pct": 95.39
+      }
+    },
+    "largest_zone_increases_72h": [
+      {
+        "zone_id": "Z10",
+        "zone_name": "Z10 \u2013 near Chhota Baghara (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 321.65,
+        "point_scenario": 966.49,
+        "change": 644.84
+      },
+      {
+        "zone_id": "Z27",
+        "zone_name": "Z27 \u2013 near Chaka (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 312.67,
+        "point_scenario": 818.82,
+        "change": 506.14
+      },
+      {
+        "zone_id": "Z15",
+        "zone_name": "Z15 \u2013 near Johnstonganj (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 508.45,
+        "point_scenario": 1004.58,
+        "change": 496.13
+      },
+      {
+        "zone_id": "Z16",
+        "zone_name": "Z16 \u2013 near New Bairahana (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 357.63,
+        "point_scenario": 825.22,
+        "change": 467.59
+      },
+      {
+        "zone_id": "Z20",
+        "zone_name": "Z20 \u2013 near Kareli (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 277.47,
+        "point_scenario": 718.15,
+        "change": 440.67
+      }
+    ],
+    "shortage_category_changes_72h": 89,
+    "unmet_central_72h_baseline": 6092.8,
+    "unmet_central_72h_scenario": 29870.2,
+    "population_adjustment": 1.0
+  },
+  "severe_plus_population": {
+    "scenario_id": "severe_plus_population",
+    "label": "HYPOTHETICAL -6 \u00b0C + 20% more vulnerable residents",
+    "explanation": "HYPOTHETICAL -6 \u00b0C + 20% more vulnerable residents: city-wide 72 h-ahead demand changes by blankets +138%, food packages +144%, warm clothing +140%, shelter beds +168%. Largest relative increase: shelter beds. Largest zone increase: Z10 food packages (+824 food packages). Zone-resource pairs changing shortage category over 72 h: 89; total central unmet demand over 72 h (all resources, mixed units) 6093 \u2192 47820. Supply changes affect shortages only, not need.",
+    "city_demand": {
+      "blankets|24h": {
+        "baseline": 4572.2,
+        "scenario": 11166.7,
+        "change_pct": 144.23
+      },
+      "blankets|48h": {
+        "baseline": 3816.4,
+        "scenario": 9752.7,
+        "change_pct": 155.55
+      },
+      "blankets|72h": {
+        "baseline": 4287.1,
+        "scenario": 10191.0,
+        "change_pct": 137.71
+      },
+      "food_packages|24h": {
+        "baseline": 7500.0,
+        "scenario": 18453.2,
+        "change_pct": 146.04
+      },
+      "food_packages|48h": {
+        "baseline": 5973.5,
+        "scenario": 15483.8,
+        "change_pct": 159.21
+      },
+      "food_packages|72h": {
+        "baseline": 6703.0,
+        "scenario": 16355.1,
+        "change_pct": 144.0
+      },
+      "shelter_beds|24h": {
+        "baseline": 1781.9,
+        "scenario": 4453.1,
+        "change_pct": 149.91
+      },
+      "shelter_beds|48h": {
+        "baseline": 1327.3,
+        "scenario": 3735.6,
+        "change_pct": 181.44
+      },
+      "shelter_beds|72h": {
+        "baseline": 1317.9,
+        "scenario": 3531.3,
+        "change_pct": 167.94
+      },
+      "warm_clothing|24h": {
+        "baseline": 3017.2,
+        "scenario": 7383.3,
+        "change_pct": 144.7
+      },
+      "warm_clothing|48h": {
+        "baseline": 2712.8,
+        "scenario": 7350.2,
+        "change_pct": 170.94
+      },
+      "warm_clothing|72h": {
+        "baseline": 3002.2,
+        "scenario": 7210.5,
+        "change_pct": 140.18
+      }
+    },
+    "largest_zone_increases_72h": [
+      {
+        "zone_id": "Z10",
+        "zone_name": "Z10 \u2013 near Chhota Baghara (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 321.65,
+        "point_scenario": 1145.7,
+        "change": 824.05
+      },
+      {
+        "zone_id": "Z16",
+        "zone_name": "Z16 \u2013 near New Bairahana (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 357.63,
+        "point_scenario": 1100.23,
+        "change": 742.6
+      },
+      {
+        "zone_id": "Z15",
+        "zone_name": "Z15 \u2013 near Johnstonganj (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 508.45,
+        "point_scenario": 1178.41,
+        "change": 669.96
+      },
+      {
+        "zone_id": "Z27",
+        "zone_name": "Z27 \u2013 near Chaka (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 312.67,
+        "point_scenario": 975.96,
+        "change": 663.29
+      },
+      {
+        "zone_id": "Z24",
+        "zone_name": "Z24 \u2013 grid R4C6 (demo grid)",
+        "resource": "blankets",
+        "unit": "blankets",
+        "point_baseline": 326.53,
+        "point_scenario": 925.88,
+        "change": 599.35
+      }
+    ],
+    "shortage_category_changes_72h": 89,
+    "unmet_central_72h_baseline": 6092.8,
+    "unmet_central_72h_scenario": 47819.9,
+    "population_adjustment": 1.2
+  },
+  "severe_supply_shock": {
+    "scenario_id": "severe_supply_shock",
+    "label": "HYPOTHETICAL -6 \u00b0C + 30% less inventory & shelter capacity",
+    "explanation": "HYPOTHETICAL -6 \u00b0C + 30% less inventory & shelter capacity: city-wide 72 h-ahead demand changes by blankets +90%, food packages +99%, warm clothing +95%, shelter beds +114%. Largest relative increase: shelter beds. Largest zone increase: Z10 food packages (+645 food packages). Zone-resource pairs changing shortage category over 72 h: 89; total central unmet demand over 72 h (all resources, mixed units) 6093 \u2192 45301. Supply changes affect shortages only, not need.",
+    "city_demand": {
+      "blankets|24h": {
+        "baseline": 4572.2,
+        "scenario": 8963.3,
+        "change_pct": 96.04
+      },
+      "blankets|48h": {
+        "baseline": 3816.4,
+        "scenario": 7932.3,
+        "change_pct": 107.85
+      },
+      "blankets|72h": {
+        "baseline": 4287.1,
+        "scenario": 8138.5,
+        "change_pct": 89.83
+      },
+      "food_packages|24h": {
+        "baseline": 7500.0,
+        "scenario": 15096.4,
+        "change_pct": 101.28
+      },
+      "food_packages|48h": {
+        "baseline": 5973.5,
+        "scenario": 12653.8,
+        "change_pct": 111.83
+      },
+      "food_packages|72h": {
+        "baseline": 6703.0,
+        "scenario": 13341.2,
+        "change_pct": 99.03
+      },
+      "shelter_beds|24h": {
+        "baseline": 1781.9,
+        "scenario": 3630.3,
+        "change_pct": 103.74
+      },
+      "shelter_beds|48h": {
+        "baseline": 1327.3,
+        "scenario": 3006.4,
+        "change_pct": 126.51
+      },
+      "shelter_beds|72h": {
+        "baseline": 1317.9,
+        "scenario": 2816.1,
+        "change_pct": 113.68
+      },
+      "warm_clothing|24h": {
+        "baseline": 3017.2,
+        "scenario": 5856.6,
+        "change_pct": 94.1
+      },
+      "warm_clothing|48h": {
+        "baseline": 2712.8,
+        "scenario": 6008.7,
+        "change_pct": 121.49
+      },
+      "warm_clothing|72h": {
+        "baseline": 3002.2,
+        "scenario": 5865.9,
+        "change_pct": 95.39
+      }
+    },
+    "largest_zone_increases_72h": [
+      {
+        "zone_id": "Z10",
+        "zone_name": "Z10 \u2013 near Chhota Baghara (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 321.65,
+        "point_scenario": 966.49,
+        "change": 644.84
+      },
+      {
+        "zone_id": "Z27",
+        "zone_name": "Z27 \u2013 near Chaka (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 312.67,
+        "point_scenario": 818.82,
+        "change": 506.14
+      },
+      {
+        "zone_id": "Z15",
+        "zone_name": "Z15 \u2013 near Johnstonganj (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 508.45,
+        "point_scenario": 1004.58,
+        "change": 496.13
+      },
+      {
+        "zone_id": "Z16",
+        "zone_name": "Z16 \u2013 near New Bairahana (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 357.63,
+        "point_scenario": 825.22,
+        "change": 467.59
+      },
+      {
+        "zone_id": "Z20",
+        "zone_name": "Z20 \u2013 near Kareli (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 277.47,
+        "point_scenario": 718.15,
+        "change": 440.67
+      }
+    ],
+    "shortage_category_changes_72h": 89,
+    "unmet_central_72h_baseline": 6092.8,
+    "unmet_central_72h_scenario": 45301.3,
+    "population_adjustment": 1.0
+  },
+  "severe_with_donations": {
+    "scenario_id": "severe_with_donations",
+    "label": "HYPOTHETICAL -6 \u00b0C + 3,000 donated blankets & 5,000 food packages",
+    "explanation": "HYPOTHETICAL -6 \u00b0C + 3,000 donated blankets & 5,000 food packages: city-wide 72 h-ahead demand changes by blankets +90%, food packages +99%, warm clothing +95%, shelter beds +114%. Largest relative increase: shelter beds. Largest zone increase: Z10 food packages (+645 food packages). Zone-resource pairs changing shortage category over 72 h: 86; total central unmet demand over 72 h (all resources, mixed units) 6093 \u2192 25382. Supply changes affect shortages only, not need.",
+    "city_demand": {
+      "blankets|24h": {
+        "baseline": 4572.2,
+        "scenario": 8963.3,
+        "change_pct": 96.04
+      },
+      "blankets|48h": {
+        "baseline": 3816.4,
+        "scenario": 7932.3,
+        "change_pct": 107.85
+      },
+      "blankets|72h": {
+        "baseline": 4287.1,
+        "scenario": 8138.5,
+        "change_pct": 89.83
+      },
+      "food_packages|24h": {
+        "baseline": 7500.0,
+        "scenario": 15096.4,
+        "change_pct": 101.28
+      },
+      "food_packages|48h": {
+        "baseline": 5973.5,
+        "scenario": 12653.8,
+        "change_pct": 111.83
+      },
+      "food_packages|72h": {
+        "baseline": 6703.0,
+        "scenario": 13341.2,
+        "change_pct": 99.03
+      },
+      "shelter_beds|24h": {
+        "baseline": 1781.9,
+        "scenario": 3630.3,
+        "change_pct": 103.74
+      },
+      "shelter_beds|48h": {
+        "baseline": 1327.3,
+        "scenario": 3006.4,
+        "change_pct": 126.51
+      },
+      "shelter_beds|72h": {
+        "baseline": 1317.9,
+        "scenario": 2816.1,
+        "change_pct": 113.68
+      },
+      "warm_clothing|24h": {
+        "baseline": 3017.2,
+        "scenario": 5856.6,
+        "change_pct": 94.1
+      },
+      "warm_clothing|48h": {
+        "baseline": 2712.8,
+        "scenario": 6008.7,
+        "change_pct": 121.49
+      },
+      "warm_clothing|72h": {
+        "baseline": 3002.2,
+        "scenario": 5865.9,
+        "change_pct": 95.39
+      }
+    },
+    "largest_zone_increases_72h": [
+      {
+        "zone_id": "Z10",
+        "zone_name": "Z10 \u2013 near Chhota Baghara (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 321.65,
+        "point_scenario": 966.49,
+        "change": 644.84
+      },
+      {
+        "zone_id": "Z27",
+        "zone_name": "Z27 \u2013 near Chaka (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 312.67,
+        "point_scenario": 818.82,
+        "change": 506.14
+      },
+      {
+        "zone_id": "Z15",
+        "zone_name": "Z15 \u2013 near Johnstonganj (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 508.45,
+        "point_scenario": 1004.58,
+        "change": 496.13
+      },
+      {
+        "zone_id": "Z16",
+        "zone_name": "Z16 \u2013 near New Bairahana (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 357.63,
+        "point_scenario": 825.22,
+        "change": 467.59
+      },
+      {
+        "zone_id": "Z20",
+        "zone_name": "Z20 \u2013 near Kareli (demo grid)",
+        "resource": "food_packages",
+        "unit": "food packages",
+        "point_baseline": 277.47,
+        "point_scenario": 718.15,
+        "change": 440.67
+      }
+    ],
+    "shortage_category_changes_72h": 86,
+    "unmet_central_72h_baseline": 6092.8,
+    "unmet_central_72h_scenario": 25382.0,
+    "population_adjustment": 1.0
+  }
+}
